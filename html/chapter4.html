@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <base href="./">
+    <title>第四章　规划与控制：“让预测画面成为现实”</title>
+    <link rel="stylesheet" href="assets/style.css">
+    <link rel="stylesheet" href="assets/highlight.css">
+    <script src="assets/script.js" defer></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$']],
+                displayMath: [['$$', '$$']],
+                processEscapes: false,
+                packages: {'[+]': ['noerrors', 'ams']}
+            },
+            options: {
+                ignoreHtmlClass: 'tex2jax_ignore',
+                processHtmlClass: 'tex2jax_process'
+            },
+            loader: {
+                load: ['[tex]/noerrors', '[tex]/ams']
+            }
+        };
+    </script>
+</head>
+<body>
+    <div class="container">
+        <nav id="sidebar" class="sidebar">
+            <div class="sidebar-header">
+                <h3>目录</h3>
+                <button id="sidebar-toggle" class="sidebar-toggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+            <div class="sidebar-search">
+                <input type="text" id="sidebar-search-input" placeholder="搜索..." autocomplete="off">
+            </div>
+            <div id="tree-container">
+                <nav class="tree-nav" role="tree">
+                    <div class="tree-item " >
+                        <a href="index.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">out 同时包含: keyframes/rollout, dsl/text, depth/occ/normal/flow/seg/sigma</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter0.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 0 章　统一抽象：预测即接口 (Prediction as Interface)</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter1.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 1 章 模型与训练：将一切化为“预测任务”</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter2.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 2 章　视觉计划（Visual Plan）：预测的关键帧序列</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter3.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 3 章 Code-as-Plan（伪代码）＝“预测的可执行注释”</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item active" >
+                        <a href="chapter4.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第四章　规划与控制：“让预测画面成为现实”</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter5.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 5 章 地图构建：预测的时空融合</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter6.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 6 章　运行时系统：调和预测的智慧与物理的节拍</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter7.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 7 章　评测指标（统一可视化/量化）</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter8.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 8 章：“最后一公里”——从原型到产品的六大关键能力</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter9.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 9 章：最小可行流程（MVP）—— 从预测到执行的完整闭环</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter10.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第十章 展望与挑战：从预测到通用物理智能</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="CLAUDE.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Untitled</span>
+                        </a>
+                    </div>
+                </nav>
+            </div>
+        </nav>
+        
+        <main class="content">
+            <article>
+                <h1 id="_1">第四章　规划与控制：“让预测画面成为现实”</h1>
+<h2 id="_2">开篇段落</h2>
+<p>在前几章中，我们构建了一个强大的生成式引擎：一个能将文本指令和历史观测转化为对未来多模态感知（视频、几何、语义）的连贯预测的 MLLM。这些预测，无论是作为一系列“视觉计划”关键帧，还是由“代码计划”动态生成的中间目标，都描绘了一幅通往目标的“理想未来图景”。然而，这幅图景存在于模型的计算图和潜空间之中，与机器人所处的刚体动力学和混乱现实世界之间存在着巨大的鸿沟。本章的核心任务，正是要跨越这道“想象-现实”的鸿沟。我们将深入探讨一个分层、多速率的控制框架，其唯一使命是将 MLLM 虚构的、概率性的未来，转化为机器人确定性的、物理世界中的精确动作。我们将把这个问题形式化为一个随机最优控制问题，其中 MLLM 扮演了核心的、基于学习的非线性动态模型角色。学习目标是精通从快速的视觉伺服，到基于前瞻性想象的模型预测控制，再到底层物理约束下的全身控制等一系列关键技术，并理解它们如何在一个统一的“最小化预测与现实差异”的目标下协同工作，最终让预测落地为现实。</p>
+<h2 id="_3">文字论述</h2>
+<p>整个规划与控制栈的灵魂，在于将高层、语义化的目标（例如，“去那个开着的门”）逐级“编译”为底层、物理化的指令（例如，“右踝关节输出 30 Nm 力矩”）。在我们的“预测即接口”范式下，这个编译过程被重塑为<strong>在一个复杂的、由 MLLM 定义的动态系统上，追踪一个时变的模态目标信号序列</strong>。这个目标信号 $\hat{\mathcal{O}}^* = \{\hat{I}^*, \hat{D}^*, \hat{\text{Occ}}^*, \hat{N}^*, \hat{F}^*\}$ 不仅仅是一张图片，而是对未来世界状态的一个全方位、富含几何与物理意义的信念。因此，所有控制算法的本质都是在解一个优化问题，即寻找一个动作序列，使得机器人未来的实际观测轨迹与 MLLM 的“理想预测”轨迹之间的某种距离最小化，同时严格遵守物理定律和安全边界。</p>
+<h3 id="_4">统一目标函数：一个更深入的视角</h3>
+<p>所有控制策略都可以看作是在不同假设和简化下，对以下通用随机最优控制问题的求解：
+$$
+\min_{\{a_t, \dots, a_{t+H-1}\}} \mathbb{E}_{\mathcal{O} \sim p(\cdot|s,a)} \left[ \sum_{k=0}^{H-1} \gamma^k \left( \mathcal{D}(\mathcal{O}_{t+k+1}, \hat{\mathcal{O}}_{t+k+1}^*) + \mathcal{C}_{\text{safe}}(\mathcal{O}_{t+k+1}) + \mathcal{R}(a_{t+k}) \right) + \mathcal{V}(\mathcal{O}_{t+H}) \right]
+$$
+其中：</p>
+<ul>
+<li>$a_t \in \mathcal{A}$ 是在 $t$ 时刻采取的动作，可以是关节力矩、机体速度或足端位置。</li>
+<li>$\mathbb{E}[\cdot]$ 表示对未来观测不确定性的期望，因为真实世界是随机的。</li>
+<li>$\gamma \in [0, 1]$ 是折扣因子。</li>
+<li>$\mathcal{D}(\mathcal{O}, \hat{\mathcal{O}}^*)$ 是<strong>观测差异度量</strong>。这远非简单的像素级 L2 损失。对于资深从业者，选择合适的度量至关重要：<ul>
+<li><strong>潜空间距离</strong>: $|| \phi(\mathcal{O}) - \phi(\hat{\mathcal{O}}^*) ||^2$，其中 $\phi$ 是 MLLM 的编码器。这是最自然的选择，因为它在模型最理解的表征空间中进行比较。</li>
+<li><strong>感知损失 (Perceptual Loss)</strong>: 利用预训练的 VGG 或 CLIP 网络的中间层特征差异，能更好地捕捉人类感知的相似性。</li>
+<li><strong>对比损失 (Contrastive Loss)</strong>: 例如，最大化当前观测与目标预测的 CLIP 相似度 $\text{sim}(\phi_I(I_t), \phi_T(L_{\text{target}}))$，其中 $L_{\text{target}}$ 是对目标画面的文字描述。</li>
+<li><strong>Wasserstein 距离</strong>: 对于像占据栅格这样的分布性预测，Wasserstein 距离比逐点 L2更能衡量结构性差异。</li>
+</ul>
+</li>
+<li>$\mathcal{C}_{\text{safe}}(\mathcal{O})$ 是<strong>安全代价函数</strong>。它直接消费 MLLM 的几何头输出，将抽象的危险转化为具体的惩罚项：<ul>
+<li><strong>碰撞代价</strong>: $\mathcal{C}_{\text{coll}} = \int_{\mathcal{B}} \hat{\text{Occ}}(p) dp$，其中 $\mathcal{B}$ 是机器人本体占据的体积。</li>
+<li><strong>不稳定性代价</strong>: 基于预测的法线图 $\hat{N}$ 和机器人质心位置，计算倾覆力矩或 ZMP（零力矩点）边界。</li>
+<li><strong>动态风险</strong>: 基于预测的光流/场景流 $\hat{F}$，对进入机器人路径的高速动态物体施加惩罚。</li>
+</ul>
+</li>
+<li>$\mathcal{R}(a)$ 是<strong>控制正则化项</strong>，用于保证动作的平滑和节能，例如 $\mathcal{R}(a) = \lambda_1 ||a_t||^2 + \lambda_2 ||a_t - a_{t-1}||^2$。</li>
+<li>$\mathcal{V}(\mathcal{O}_{t+H})$ 是<strong>终端价值函数</strong>，用于估计在时域 $H$ 结束时的状态价值，缓解短视问题。它可由 MLLM 的一个专门的价值头来预测。</li>
+</ul>
+<hr />
+<h3 id="1-visual-servoing">1. 视觉伺服 (Visual Servoing)：高频反射弧</h3>
+<p>视觉伺服是实现“眼手协调”的经典方法，在我们的框架中，它扮演着连接 MLLM 预测与机器人高速运动的“神经末梢”角色。</p>
+<ul>
+<li>
+<p><strong>核心思想深化</strong>：传统的视觉伺服分为 IBVS (Image-Based) 和 PBVS (Position-Based)。</p>
+<ul>
+<li><strong>IBVS</strong>: 直接在 2D 图像特征空间计算误差 $e = f(I_t) - f(\hat{I}^*_k)$。其优点是直接闭环于传感器数据，对相机标定和深度误差不敏感。但其控制行为在笛卡尔空间可能非直观，且雅可比矩阵 $\mathbf{L}$ 存在奇异点。</li>
+<li><strong>PBVS</strong>: 先从 2D 图像中重建出特征点的 3D 位置，然后在 3D 空间计算位姿误差，再转换到机器人控制。其优点是行为直观，无奇异点问题，但严重依赖于准确的 3D 重建。</li>
+</ul>
+<p>我们的 MLLM 框架优雅地融合了两者的优点。我们可以执行<strong>基于深度感知的 IBVS</strong>：利用 $\hat{D}$ 提供的逐像素深度信息来精确、实时地计算雅可比矩阵 $\mathbf{L}$，极大地提升了传统 IBVS 的稳定性和性能。</p>
+</li>
+<li>
+<p><strong>控制律的精进</strong>:
+$$
+\mathbf{v} = -\lambda \mathbf{L}^{+}_w (\mathbf{I} - \mathbf{P})\,e
+$$
+这里我们引入了加权伪逆 $\mathbf{L}^{+}_w$（可以用 MLLM 预测的不确定性 $\sigma$ 来对特征点进行加权，信任度高的特征点在控制中占主导），以及一个投影矩阵 $(\mathbf{I} - \mathbf{P})$ 来处理任务冗余（例如，在保持目标在视野中央的同时，允许机器人绕相机光轴旋转）。</p>
+</li>
+<li>
+<p><strong>ASCII 图示 (增强版)</strong>：</p>
+</li>
+</ul>
+<div class="codehilite"><pre><span></span><code>  +-----------------+      +-----------------+      +-----------------+
+  |  Current Image  | ---&gt; |   Dense Feature |      |   Feature Error |      +-----------------+
+  |   I_t, D_t      |      |   Extractor f() | ---&gt; | e = f(I) - f(Î*) | ---&gt; | Weighted Jacobian |
+  +-----------------+      +-----------------+      +-----------------+      | L+(D_t, σ_I)    |
+        ^                                                                    +--------+--------+
+        |                                                                             |
+        |   +-------------------+                           +-----------------+       v
+        +-- |      Robot      | &lt;-------------------------  | Robot Velocity v| &lt;-----+
+            +-------------------+                           +-----------------+
+                                                      +-----------------+
+                                                      | Target Keyframe |
+                                                      |   Î*_k, D*_k    |
+                                                      +-----------------+
+</code></pre></div>
+
+<blockquote>
+<p><strong>Rule-of-Thumb</strong>: 视觉伺服是系统中的“快反射”。当 MLLM 给出一个近在咫尺的目标帧时（例如，对准一个按钮），IBVS 能以 30-60Hz 的频率快速收敛。它是解决“最后一米”问题的利器，但不适合做长距离、有障碍的规。</p>
+</blockquote>
+<hr />
+<h3 id="2-idm">2. 逆动力学模型 (IDM)：学习到的运动原语</h3>
+<p>如果说 IBVS 是“反应”，那么 IDM 则是“技能”。它将视觉目标这种非结构化的指令，翻译成机器人运动学和动力学空间中结构化的“动作原语”。</p>
+<ul>
+<li>
+<p><strong>模型形式</strong>: IDM 本身通常是一个深度神经网络，例如 Transformer 或 Diffusion Model，它学习一个从观测空间到动作原语空间的映射。
+$$
+P(a_{\text{primitive}} | \mathcal{O}_t, \hat{\mathcal{O}}_{\text{target}}^*)
+$$</p>
+</li>
+<li>
+<p><strong>动作原语 (Action Primitives)</strong>: $a_{\text{primitive}}$ 不是低级的力矩，而是有意义的中层动作块，例如：</p>
+<ul>
+<li><strong>脚步序列</strong>: 一系列未来 3-5 步的脚印位置和朝向 <code>{(x, y, θ)}_1^N</code>。</li>
+<li><strong>CoM 轨迹样条</strong>: 一段描述质心（Center of Mass）运动的参数化曲线。</li>
+<li><strong>代价函数参数</strong>: 直接输出一个为底层 MPC/WBC 定制的代价函数的权重。</li>
+</ul>
+</li>
+<li>
+<p><strong>训练范式</strong>: IDM 的训练数据至关重要。</p>
+<ul>
+<li><strong>模仿学习 (Imitation Learning)</strong>: 从人类遥操作或专家算法（如传统规划器）生成的“观测-动作”对中学习。</li>
+<li><strong>事后重标注 (Hindsight Relabeling)</strong>: 即使机器人未能达到预定目标，也可以将它实际达到的状态 $\mathcal{O}_{\text{actual}}$ 事后标记为此次尝试的目标，从而生成有效的训练样本。</li>
+<li><strong>与 MLLM 联合训练</strong>: MLLM 不仅预测未来，还可以预测实现该未来所需的“最佳动作原语”，作为 IDM 的监督信号。</li>
+</ul>
+</li>
+</ul>
+<blockquote>
+<p><strong>Rule-of-Thumb</strong>: IDM 是连接“看什么”和“怎么走”的翻译器。它将 MLLM 的视觉想象封装成符合机器人运动习惯的、可执行的“动作块”，极大地简化了下游控制器的任务，使其不必从零开始规划每一个细节。</p>
+</blockquote>
+<hr />
+<h3 id="3-mpc">3. 潜空间模型预测控制 (MPC)：在想象中深思熟虑</h3>
+<p>MPC 是整个控制框架的大脑，它赋予了系统前瞻性、优化和应对约束的能力。它将 MLLM 真正当作一个可微分的（或至少是采样的）世界模型来使用。</p>
+<ul>
+<li><strong>核心循环的深度解析</strong>:<ol>
+<li><strong>采样 (Sampling)</strong>：这一步至关重要。简单的随机采样效率低下。先进的 MPC 算法如 MPPI (Model Predictive Path Integral control) 利用信息论原理，从一个由前一时刻最优序列塑造的分布中进行重要性采样，极大地提高了采样效率。
+    $$ a_t \sim \mathcal{N}(\bar{a}_t, \Sigma) $$</li>
+</ol>
+</li>
+</ul>
+<ol start="2">
+<li>
+<p><strong>想象 (Imagination / Rollout)</strong>：对每个采样出的动作序列 $\mathcal{A}_i = \{a_{t,i}, \dots, a_{t+H-1,i}\}$, MLLM 递归地进行预测：
+$$ \hat{\mathcal{O}}_{k+1} = \text{MLLM}(\text{text}, \{\mathcal{O}_{k-H:k}\}, a_k) $$
+这是计算的瓶颈。工程上，通常只在潜空间进行 rollout ($\hat{z}_{k+1} = f(\hat{z}_k, a_k)$)，并只在 rollout 的最后几步或关键步骤才解码出完整的几何头用于安全评估。</p>
+<ol start="3">
+<li>
+<p><strong>评估 (Evaluation)</strong>：代价函数 $J(\mathcal{A}_i)$ 的设计是一门艺术。
+$$ J(\mathcal{A}_i) = \sum_{k=0}^{H-1} \gamma^k \left( \mathcal{D}(\hat{\mathcal{O}}_{t+k}, \hat{\mathcal{O}}^*) + \mathcal{C}_{\text{safe}}(\hat{\mathcal{O}}_{t+k}) \right) + \phi(\hat{\mathcal{O}}_{t+H}) $$
+这里的终端代价 $\phi$ 通常由一个学习到的价值函数 $V(\hat{\mathcal{O}})$ 提供，以补偿有限时域带来的短视效应。</p>
+</li>
+<li>
+<p><strong>更新与执行 (Update &amp; Execute)</strong>：MPPI 的更新律非常优雅，它通过对采样的轨迹成本进行 softmax 加权来更新下一个采样分布的中心，从而将优化过程平滑地推向更好的区域。
+$$ u_t \leftarrow \sum_{i=1}^N \frac{\exp(-\frac{1}{\lambda}J(\mathcal{A}_i))}{\sum_{j=1}^N \exp(-\frac{1}{\lambda}J(\mathcal{A}_j))} \mathcal{A}_{i,t} $$
+然后只执行更新后的最优动作序列的第一个动作 $u_0$。</p>
+</li>
+</ol>
+</li>
+</ol>
+<ul>
+<li><strong>ASCII 图示 (MPC 循环)</strong>：</li>
+</ul>
+<div class="codehilite"><pre><span></span><code>(Current State O_t)
+        |
+        v
++-----------------------------+
+|    Generate N Trajectories    | --(Based on previous optimal plan)
+|    A_i = {a_0, ..., a_H}      |
++-------------+---------------+
+              |
++------------------------------------------+ ... N times
+|             |                            |
+v             v                            v
++---------+   +---------+                +---------+
+| MLLM    |--&gt;| MLLM    |--&gt;... H steps--&gt;| MLLM    |  (Imagine Rollout)
+| Predict |   | Predict |                | Predict |
++---------+   +---------+                +---------+
+| O_1_i   |   | O_2_i   |                | O_H_i   |
++---------+   +---------+                +---------+
+      |             |                            |
+      v             v                            v
+  Cost_1_i      Cost_2_i                     Cost_H_i
+      |             |                            |
+      +-------------+----------------------------+
+                    |
+                    v
+          +-------------------+
+          | Total Traj. Cost  |
+          | J(A_i) for each i |
+          +-------------------+
+                    |
++-------------------+-------------------+
+|     Update Control Sequence           |
+|  (e.g., via MPPI weighted average)    |
++-------------------+-------------------+
+                    |
+                    v
+          +-------------------+
+          |  Execute First    |
+          |  Action a_0*      |
+          +-------------------+
+                    |
+                    v
+              (Next State O_t+1) --&gt; Loop back
+</code></pre></div>
+
+<blockquote>
+<p><strong>Rule-of-Thumb</strong>: MPC 是系统的“战术规划师”。它通过在 MLLM 的“精神世界”里进行成百上千次的模拟推演，找到一条既能到达目标、又能规避可预见风险的路径。它的计算成本最高，但换来的是无与伦比的鲁棒性和前瞻性。</p>
+</blockquote>
+<hr />
+<h3 id="4-wbc">4. 底层全身控制 (WBC)：物理世界的守护者</h3>
+<p>无论上层计划多么精妙，最终都必须由物理定律来裁决。WBC 就是将上层传来的运动意图（通常是质心和末端执行器的任务）翻译成满足所有物理约束的关节力矩的最终执行者。</p>
+<ul>
+<li>
+<p><strong>优问题的层次化结构</strong>: WBC 通常被构建为一个带约束的、层次化的二次规划（QP）问题。
+$$
+\begin{aligned}
+\min_{\ddot{\mathbf{q}}, \mathbf{F}_c, \tau} \quad &amp; w_1 || \mathbf{A}_1 \mathbf{x} - \mathbf{b}_1 ||^2 + w_2 || \mathbf{A}_2 \mathbf{x} - \mathbf{b}_2 ||^2 + \dots \\
+\text{s.t.} \quad &amp; \mathbf{M}(\mathbf{q})\ddot{\mathbf{q}} + \mathbf{C}(\mathbf{q}, \dot{\mathbf{q}}) = \mathbf{S}^T\tau + \mathbf{J}_c^T \mathbf{F}_c &amp; &amp; \text{(Full-body Dynamics)} \\
+&amp; \mathbf{J}_c \ddot{\mathbf{q}} + \dot{\mathbf{J}}_c \dot{\mathbf{q}} = 0 &amp; &amp; \text{(Contact Constraint)} \\
+&amp; \mathbf{F}_c \in \mathcal{F}(\hat{N}) &amp; &amp; \text{(Friction Cone)} \\
+&amp; \tau_{\min} \le \tau \le \tau_{\max} &amp; &amp; \text{(Torque Limits)} \\
+&amp; \mathbf{g}(\mathbf{q}, \dot{\mathbf{q}}) \ge \mathbf{0} &amp; &amp; \text{(Collision, Joint Limits, etc.)}
+\end{aligned}
+$$</p>
+</li>
+<li>
+<p><strong>与 MLLM 的深度融合</strong>: MLLM 的预测直接参数化了这个 QP 问题的约束和目标。</p>
+<ul>
+<li><strong>任务目标 $\mathbf{b}$</strong>: 上层 MPC/IDM 提供的 CoM 轨迹或脚印位置。</li>
+<li><strong>摩擦锥 $\mathcal{F}(\hat{N})$</strong>: 接触点的摩擦锥形状和方向由 MLLM 预测的地面法线 $\hat{N}$ 决定。在湿滑或不平坦地面上，这是一个关键输入。</li>
+<li><strong>碰撞约束 $\mathbf{g}(\mathbf{q}, \dot{\mathbf{q}})$</strong>: 机器人身体各部分与环境的距离，由 MLLM 预测并融合到 ESDF 地图中的 $\hat{D}$ 和 $\hat{\text{Occ}}$ 计算得出。WBC 会将这些距离约束转化为优化问题中的不等式约束。</li>
+</ul>
+</li>
+</ul>
+<blockquote>
+<p><strong>Rule-of-Thumb</strong>: WBC 是机器人物理完整性的最终保障。它是一个“优化求解器”，在由 MLLM 感知的、不断变化的环境约束下，寻找实现上层目标的“最优物理动作”。你可以信任它不会让机器人摔倒或撞墙，即使上层指令有些鲁莽。</p>
+</blockquote>
+<h2 id="_5">本章小结</h2>
+<p>本章系统性地拆解了将 MLLM 虚构的未来转化为机器人物理现实的复杂过程。我们构建了一个分层、多速率的控制架构，每一层都扮演着不可或缺的角色共同构成了从语义到力矩的完整链路。</p>
+<ul>
+<li><strong>统一目标</strong>: 整个控制栈的核心驱动力是最小化一个综合代价函数，该函数旨在缩小“实际观测”与“理想预测”之间的差距，同时严格遵守安全和物理约束。</li>
+<li><strong>协同作战的层次结构</strong>:<ul>
+<li><strong>IBVS (高频反射)</strong>: 负责最后阶段的快速、精确对准。</li>
+<li><strong>IDM (中层翻译)</strong>: 将视觉目标转化为符合动力学习惯的动作原语。</li>
+<li><strong>MPC (低频深思)</strong>: 作为战术大脑，通过在 MLLM 想象中进行前瞻性推演来制定稳健的计划。</li>
+<li><strong>WBC (底层守护)</strong>: 作为物理执行的最终保障，将抽象计划转化为满足所有约束的精确关节力矩。</li>
+</ul>
+</li>
+</ul>
+<p>下表对这些方法进行了更深入的对比：</p>
+<p>| 方法             | 核心角色            | 关键 MLLM 输入          | 输出 (给下层)           | 典型频率   | 核心优势                       | 核心挑战                       |</p>
+<table>
+<thead>
+<tr>
+<th>方法</th>
+<th>核心角色</th>
+<th>关键 MLLM 输入</th>
+<th>输出 (给下层)</th>
+<th>典型频率</th>
+<th>核心优势</th>
+<th>核心挑战</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>视觉伺服 (IBVS)</strong></td>
+<td>反应式微调器</td>
+<td>$\hat{I}^*, \hat{D}^*, \sigma$</td>
+<td>本体速度 $\mathbf{v}$</td>
+<td>20–50 Hz</td>
+<td>极快响应，高精度对准</td>
+<td>作用范围小，易陷局部最优</td>
+</tr>
+<tr>
+<td><strong>逆动力学 (IDM)</strong></td>
+<td>技能翻译器</td>
+<td>$\hat{\mathcal{O}}_{\text{target}}^*$</td>
+<td>航点/脚印/CoM 轨迹</td>
+<td>10–30 Hz</td>
+<td>结构化输出，符合动力学先验</td>
+<td>依赖高质量的示教数据</td>
+</tr>
+<tr>
+<td><strong>潜空间 MPC</strong></td>
+<td>前瞻性规划器</td>
+<td>潜征 $z^*$, 全套几何头</td>
+<td>优化后的动作序列 $a_t^*$</td>
+<td>2–10 Hz</td>
+<td>极致的鲁棒性，能处理复杂约束</td>
+<td>计算量极大，受限于 rollout 精度</td>
+</tr>
+<tr>
+<td><strong>全身控制 (WBC)</strong></td>
+<td>物理完整性保障</td>
+<td>$\hat{D}, \hat{\text{Occ}}, \hat{N}$ (via Map)</td>
+<td>关节力矩 $\tau$</td>
+<td>&gt;200 Hz</td>
+<td>严格满足物理约束，保障安全</td>
+<td>对模型参数敏感，求解可能耗时</td>
+</tr>
+</tbody>
+</table>
+<h2 id="gotchas">常见陷阱与错误 (Gotchas)</h2>
+<ol>
+<li>
+<p><strong>预测-现实鸿沟 (Prediction-Reality Gap)</strong></p>
+<ul>
+<li><strong>陷阱</strong>: MLLM 作为一个从数据中学习的模型，其预测必然存在误差，尤其是在长时域 rollout 或遇到 OOD 场景时，误差会累积放大。一个盲目信任其预测的控制器，无异于一个“闭着眼睛的信徒”，极易导致灾难性失败。</li>
+<li><strong>调试与缓解策略</strong>:<ul>
+<li><strong>量化不确定性</strong>: 训练 MLLM 输出预测的<strong>认知不确定性</strong>（epistemic uncertainty），例如通过蒙特卡洛 Dropout 或训练模型集成。在 MPC 中，高不确定性的预测应该被赋予更低的权重，或者触发更保守的行为。</li>
+<li><strong>在线误差模型</strong>: 维护一个小的、快速的在线模型来学习 MLLM 的<strong>预测残差</strong> (prediction residual) $e_t = \mathcal{O}_t - \hat{\mathcal{O}}_t$。在控制时，将 MLLM 的预测加上这个残差的预测，可以显著提高短期准确性。</li>
+<li><strong>鲁棒 MPC (Robust MPC)</strong>: 在 MPC 优化中，不只考虑期望的轨迹，而是要在一个由预测不确定性定义的“管”（tube）内进行优化，确保即使在最坏的预测误差下，系统仍然安全。</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>
+<p><strong>延迟级联效应 (Latency Cascade)</strong></p>
+<ul>
+<li><strong>陷阱</strong>: MLLM 的推理（尤其是 MPC 的数千次 rollout）会引入数百毫秒的延迟。这意味着当最优动作 $a_t^*$ 被计算出来时，机器人所处的状态已经不是 $s_t$ 而是 $s_{t+\Delta t}$。这种状态与控制的错位是导致系统振荡和不稳定的主要元凶。</li>
+<li><strong>调试与缓解策略</strong>:<ul>
+<li><strong>多速率架构的显式设计</strong>:</li>
+</ul>
+</li>
+</ul>
+</li>
+</ol>
+<div class="codehilite"><pre><span></span><code>+-----------------------------------+
+| MLLM Visual Plan Loop (2-5 Hz)    | -&gt; generates distant keyframes
++------------------+----------------+
+                   |
+                   v
++-----------------------------------+
+| MPC/IDM Loop (10-20 Hz)           | -&gt; generates immediate trajectory/footsteps
++------------------+----------------+
+                   |
+                   v
++-----------------------------------+
+| WBC/Low-level Loop (200-1000 Hz)  | -&gt; tracks trajectory &amp; ensures safety
++-----------------------------------+
+</code></pre></div>
+
+<div class="codehilite"><pre><span></span><code>    <span class="k">-</span> **状态预测与补偿**: 在高频控制环（如 WBC）中，使用一个简单的运动学模型（如卡尔曼滤波器）来预测在下一个低频 MPC 指令到达之前的机器人状态。控制指令应该基于这个对未来的预测状态来计算，而不是过时的测量状态。
+    <span class="k">-</span> **指令插值与缓冲**: MPC 不应只输出一个动作，而应输出一个短时域的动作序列或一个多项式轨迹。高频控制器则负责平滑地插值和追踪这条轨迹，这提供了对延迟的鲁棒性。
+</code></pre></div>
+
+<ol start="3">
+<li>
+<p><strong>代价函数调参地狱 (Cost Function Tuning Hell)</strong></p>
+<ul>
+<li><strong>陷阱</strong>: MPC 的行为完全由其代价函数中的权重决定。这些权重（例如，目标追踪 vs 碰撞避免 vs 控制平滑度）之间的平衡极其微妙，手动调整它们如同“炼金术”，耗时且难以找到全局最优。</li>
+<li><strong>调试与缓解策略</strong>:<ul>
+<li><strong>逆最优化控制 (Inverse Optimal Control / IRL)</strong>: 如果有专家演示数据，可以反向求解出专家最可能在优化哪个代价函数。这为权重设置提供了强有力的、数据驱动的先验。</li>
+<li><strong>基于语言的权重自适应</strong>: 利用 MLLM 强大的语言能力。在 DSL (Code-as-Plan) 中允许出现如 <code>move(target, priority='high', safety_margin='large')</code> 这样的指令。MLLM 的另一个头可以将这些自然语言描述符直接编译成 MPC 代价函数的具体权重值（例如 <code>'high' priority -&gt; w_goal = 10.0</code>, <code>'large' margin -&gt; w_safe = 5.0</code>）。这使得代价函数变得情境自适应和可解释。</li>
+<li><strong>分层与自动调参</strong>: 将代价函数分为几个类别（任务、安全、偏好），并使用更高层的学习算法（如贝叶斯优化或化学习）在模拟环境中自动搜索最优的权重组合。</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>
+<p><strong>上层乐观与底层悲观的冲突 (Planner-Controller Conflict)</strong></p>
+<ul>
+<li><strong>陷阱</strong>: 上层规划器（MPC）基于 MLLM 的预测，可能会发现一条“看似”可行的路径（例如，侧身通过一个狭窄的缝隙）。然而，当这个计划被传递给底层 WBC 时，由于更精确的物理模型和更严格的安全约束，WBC 可能会判定该计划为“动力学不可行”（kinodynamically infeasible），导致机器人卡住或执行紧急刹车。</li>
+<li><strong>调试与缓解策略</strong>:<ul>
+<li><strong>将可行性反馈给规划器</strong>: WBC 的求解器不仅返回最优力矩，还能报告约束的满足情况和“松弛变量”的大小。当某个约束（如碰撞）即将被违反时，这个信息应被立即反馈给 MPC。MPC 在下一次迭代中，应该将对这个特定约束的惩罚权重动态调高，从而“学会”避开底层控制器不喜欢区域。</li>
+<li><strong>可达性感知的 MLLM (Reachability-Aware MLLM)</strong>: 在 MLLM 的训练阶段，就引入关于机器人动力学可达性的监督信号。让模型不仅预测“世界会怎样”，还要预测“对于我这个机器人，这个状态是否容易达到”。这样，MLLM 从源头上就会生成更符合物理实际的计划。</li>
+<li><strong>共享约束集</strong>: 确保 MPC 和 WBC 使用的环境模型（例如 ESDF 地图）是完全一致且同步的，避免因信息不一致导致的决策冲突。</li>
+</ul>
+</li>
+</ul>
+</li>
+</ol>
+            </article>
+            
+            <nav class="page-nav"><a href="chapter3.html" class="nav-link prev">← 第 3 章 Code-as-Plan（伪代码）＝“预测的可执行注释”</a><a href="chapter5.html" class="nav-link next">第 5 章 地图构建：预测的时空融合 →</a></nav>
+        </main>
+    </div>
+</body>
+</html>

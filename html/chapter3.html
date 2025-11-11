@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <base href="./">
+    <title>第 3 章 Code-as-Plan（伪代码）＝“预测的可执行注释”</title>
+    <link rel="stylesheet" href="assets/style.css">
+    <link rel="stylesheet" href="assets/highlight.css">
+    <script src="assets/script.js" defer></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$']],
+                displayMath: [['$$', '$$']],
+                processEscapes: false,
+                packages: {'[+]': ['noerrors', 'ams']}
+            },
+            options: {
+                ignoreHtmlClass: 'tex2jax_ignore',
+                processHtmlClass: 'tex2jax_process'
+            },
+            loader: {
+                load: ['[tex]/noerrors', '[tex]/ams']
+            }
+        };
+    </script>
+</head>
+<body>
+    <div class="container">
+        <nav id="sidebar" class="sidebar">
+            <div class="sidebar-header">
+                <h3>目录</h3>
+                <button id="sidebar-toggle" class="sidebar-toggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+            <div class="sidebar-search">
+                <input type="text" id="sidebar-search-input" placeholder="搜索..." autocomplete="off">
+            </div>
+            <div id="tree-container">
+                <nav class="tree-nav" role="tree">
+                    <div class="tree-item " >
+                        <a href="index.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">out 同时包含: keyframes/rollout, dsl/text, depth/occ/normal/flow/seg/sigma</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter0.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 0 章　统一抽象：预测即接口 (Prediction as Interface)</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter1.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 1 章 模型与训练：将一切化为“预测任务”</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter2.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 2 章　视觉计划（Visual Plan）：预测的关键帧序列</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item active" >
+                        <a href="chapter3.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 3 章 Code-as-Plan（伪代码）＝“预测的可执行注释”</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter4.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第四章　规划与控制：“让预测画面成为现实”</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter5.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 5 章 地图构建：预测的时空融合</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter6.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 6 章　运行时系统：调和预测的智慧与物理的节拍</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter7.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 7 章　评测指标（统一可视化/量化）</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter8.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 8 章：“最后一公里”——从原型到产品的六大关键能力</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter9.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 9 章：最小可行流程（MVP）—— 从预测到执行的完整闭环</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter10.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第十章 展望与挑战：从预测到通用物理智能</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="CLAUDE.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Untitled</span>
+                        </a>
+                    </div>
+                </nav>
+            </div>
+        </nav>
+        
+        <main class="content">
+            <article>
+                <h1 id="3-code-as-plan">第 3 章 Code-as-Plan（伪代码）＝“预测的可执行注释”</h1>
+<h2 id="_1">开篇段落</h2>
+<p>在上一章，我们确立了以“预测未来关键帧”为核心的视觉规划范式（Visual Plan）。该方法在简单点到点导航中表现出色，但其本质是一个扁平的、连续的视觉序列，难以表达复杂的逻辑、条件分支、失败恢复和任务组合。当指令从“去厨房”升级为“去厨房，如果灯没开就打开，然后把水壶拿过来”时，纯视觉序列的表达能力便捉襟见肘。本章将引入一个更具结构化、可解释性和组合性的规划范式：<strong>Code-as-Plan</strong>。我们将深入探讨如何将 MLLM 从一个“图像生成器”提升为一个“符号策略合成器”，它能生成一种领域特定语言（DSL）的伪代码。这段代码不仅仅是计划的静描述，更是一个动态的、可执行的脚本，它通过一个紧密的“代码-预测-执行”循环，将抽象的符号指令<strong>逐步接地（grounding）</strong>到机器人的物理感知与行动中。学完本章，您将掌握如何设计导航 DSL、训练 MLLM 生成鲁棒代码，并构建一个能解释和执行该代码的预测性执行器，从而实现超越简单路径规划的、真正意义上的自主导航策略。</p>
+<h2 id="_2">文字论述</h2>
+<h3 id="31-dsl">3.1 领域特定语言（DSL）的设计哲学与核心原语</h3>
+<p>Code-as-Plan 的基石是一套精心设计的 DSL。它并非要取代 Python 或 C++，而是要在高级任务意图和底层连续控制之间架起一座桥梁。其设计的核心哲学是<strong>“关注因果，而非细节”</strong>，即让 MLLM 专注于规划有意义的、会引起环境状态显著变化的步骤，而将具体的实现（如电机扭矩）解耦出去。</p>
+<h4 id="_3">设计原则</h4>
+<ol>
+<li><strong>语义粒度适中 (Appropriate Semantic Granularity)</strong>: 原语应代表一个完整的可理解的行为“块”。<code>move("forward", 1.0)</code> 是好的，因为它有明确的语义结果。<code>set_motor_velocity(joint5, 3.2)</code> 则太底层。反之，<code>solve_kitchen_task()</code> 又过于抽象，无法有效指导预测。</li>
+<li><strong>预测可接地 (Groundable via Prediction)</strong>: 每个关键原语，尤其是改变机器人与环境关系的原语，都必须能通过 MLLM 的 <code>render()</code> 调用来预测其视觉后果。这是将符号与现实连接的唯一纽带。</li>
+<li><strong>组合与模块化 (Compositionality &amp; Modularity)</strong>: DSL 应支持基本的控制流（如 <code>if/else</code>, <code>while</code>），允许 MLLM 将简单的原语组合成复杂的策略，以应对多变的环境和任务。</li>
+</ol>
+<h4 id="_4">核心原语分类与示例</h4>
+<p>一个鲁棒的导航 DSL 通常包含以下几类原语：</p>
+<ul>
+<li>
+<p><strong>目标与状态管理 (Goal &amp; State Management):</strong></p>
+<ul>
+<li><code>set_goal(description: str)</code>: 设定长期高级目标，如 <code>set_goal("find the charging station")</code>。这个描述会作为后续所有 MLLM 预测的全局上下文。</li>
+<li><code>update_state(variable: str, value: Any)</code>: 允许 MLLM 维护一个简单的信念状态，如 <code>update_state("door_is_open", False)</code>。</li>
+</ul>
+</li>
+<li>
+<p><strong>运动与交互 (Motion &amp; Interaction):</strong></p>
+<ul>
+<li><code>path_to(target_description: str, tolerance: float)</code>: 规划并执行一条到目标的路径，直到满足容忍度。例如 <code>path_to("the red chair", 0.5)</code>。</li>
+<li><code>move_relative(distance: float, direction: str)</code>: 执行精确的相对位移，用于微调姿态。</li>
+<li><code>align_with(target_description: str, axis: str)</code>: 调整自身姿态与目标对齐，如 <code>align_with("the door handle", "gripper_axis")</code>。</li>
+</ul>
+</li>
+<li>
+<p><strong>感知与世界模型查询 (Perception &amp; World Model Query):</strong></p>
+<ul>
+<li><code>render() -&gt; (Keyframe, Geometry)</code>: <strong>DSL 的灵魂与核心</strong>。它并非一个无参数的调用，而是隐式地携带了整个代码上下文（即将执行哪一行？之前的状态是什么？）。它向 MLLM 发出查询：“在当前状态下，执行完上一个动作原语后，我最应该期望看到什？” MLLM 的响应是多模态的：一个预测的关键帧 <code>\hat{I}</code>，以及相关的几何头 <code>(\hat{D}, \hat{Occ}, \hat{N}, ...)</code>。</li>
+<li><code>check_condition(query: str) -&gt; bool</code>: 查询世界模型或当前感知，如 <code>check_condition("is path forward clear for 2 meters?")</code> 或 <code>check_condition("is the object 'cup' visible?")</code>。这通常也由 MLLM 的一个文本头或分类头实现。</li>
+</ul>
+</li>
+<li>
+<p><strong>控制流与形式化验证 (Control Flow &amp; Formal Verification):</strong></p>
+<ul>
+<li><code>if condition: ... else: ...</code>: 条件执行，使策略具备反应能力。</li>
+<li><code>assert(condition: str, failure_policy: str)</code>: 形式化安全护栏。在执行关键动作前插入断言，如 <code>assert("clearance &gt; 0.6", "stop_and_replan")</code>。如果断言失败，则触发预定义的恢复策略。</li>
+<li><code>log(message: str)</code>: 输出结构化的日志，用于人类监督、调试和事后归因。</li>
+</ul>
+</li>
+</ul>
+<blockquote>
+<p><strong>经验法则 (Rule-of-thumb):</strong>
+一个优秀的 DSL 设计应使得生成的代码读起来像一份“带注释的执手册”。<code>render()</code> 应在每个改变机器人与世界相对位姿的动作后被调用，以形成紧密的感知-行动循环。<code>assert</code> 应被广泛用于保护机器人免受模型幻觉或执行错误的伤害。</p>
+</blockquote>
+<h4 id="_5">示例：一个更复杂的任务</h4>
+<p>指令: "到门口，如果门是开的就穿过去，否则停下并报告。"</p>
+<p>MLLM 生成的 DSL 代码可能如下：</p>
+<div class="codehilite"><pre><span></span><code><span class="c1"># Generated by MLLM for task: &quot;Go to the door, pass if open, else stop and report.&quot;</span>
+<span class="n">log</span><span class="p">(</span><span class="s2">&quot;Starting task: approach door.&quot;</span><span class="p">)</span>
+<span class="n">set_goal</span><span class="p">(</span><span class="s2">&quot;Reach the wooden door at the end of the hallway.&quot;</span><span class="p">)</span>
+
+<span class="c1"># Approach the door</span>
+<span class="n">path_to</span><span class="p">(</span><span class="s2">&quot;the wooden door&quot;</span><span class="p">,</span> <span class="n">tolerance</span><span class="o">=</span><span class="mf">1.0</span><span class="p">)</span>
+<span class="n">keyframe_at_door</span><span class="p">,</span> <span class="n">geom_at_door</span> <span class="o">=</span> <span class="n">render</span><span class="p">()</span> <span class="c1"># Predict the view upon arrival</span>
+
+<span class="c1"># Check door state and decide</span>
+<span class="n">is_open</span> <span class="o">=</span> <span class="n">check_condition</span><span class="p">(</span><span class="s2">&quot;is the door open?&quot;</span><span class="p">)</span>
+<span class="n">update_state</span><span class="p">(</span><span class="s2">&quot;door_is_open&quot;</span><span class="p">,</span> <span class="n">is_open</span><span class="p">)</span>
+
+<span class="k">if</span> <span class="n">is_open</span><span class="p">:</span>
+    <span class="n">log</span><span class="p">(</span><span class="s2">&quot;Door is open. Planning to pass through.&quot;</span><span class="p">)</span>
+    <span class="k">assert</span><span class="p">(</span><span class="s2">&quot;passageway_width &gt; robot_width&quot;</span><span class="p">,</span> <span class="s2">&quot;halt_obstacle&quot;</span><span class="p">)</span>
+    <span class="n">move_relative</span><span class="p">(</span><span class="n">distance</span><span class="o">=</span><span class="mf">2.0</span><span class="p">,</span> <span class="n">direction</span><span class="o">=</span><span class="s2">&quot;forward&quot;</span><span class="p">)</span>
+    <span class="n">keyframe_after_door</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">render</span><span class="p">()</span> <span class="c1"># Predict view after passing</span>
+    <span class="n">log</span><span class="p">(</span><span class="s2">&quot;Successfully passed through the door.&quot;</span><span class="p">)</span>
+<span class="k">else</span><span class="p">:</span>
+    <span class="n">log</span><span class="p">(</span><span class="s2">&quot;Door is closed. Halting task.&quot;</span><span class="p">)</span>
+    <span class="c1"># stop() is implicitly the end of the program</span>
+</code></pre></div>
+
+<h3 id="32-mllm">3.2 MLLM 作为代码生成器：从指令到策略</h3>
+<p>将高级指令翻译成 DSL 代码，本质上是一个序列到序列的翻译问题，与语言翻译或文本摘要任务同源。</p>
+<ul>
+<li>
+<p><strong>训练数据</strong>:</p>
+<ol>
+<li><strong>专家标注</strong>: 人类专家观看机器人导航视频，并手写对应的黄金标准 DSL 代码。这是质量最高但成本也最高的数据来源。</li>
+<li><strong>轨迹逆向工程</strong>: 从大量的成功导航遥测数据（<code>state, action, reward</code>）中，通过规则和启发式算法自动或半自动地生成对应的 DSL 描述。例如，一段持续向前的运动且最终位置接近“椅子”的轨迹，可以被标注为 <code>path_to("chair")</code>。</li>
+<li><strong>合成数据与世界模型</strong>: 利用高保真模拟器，程序化地生成成千上万个导航场景及其对应的想 DSL 解决方案。</li>
+<li><strong>基于强化学习的微调 (RLHF/RLAIF)</strong>: 在一个基础模型之上，使用导航任务的成功与否作为奖励信号，通过 PPO 等算法微调代码生成策略。奖励函数可以很复杂，包括任务完成度、平顺度、能耗等。</li>
+</ol>
+</li>
+<li>
+<p><strong>模型架构</strong>:
+    通常采用 Decoder-only 的 Transformer 架构（如 GPT 系列）。模型的输入是文本指令 <code>L</code> 和历史观测 <code>\mathcal{O}_{t-H:t}</code> 的 token 序列，输出则是 DSL 代码的 token 序列。观测数据通过视觉编码器（如 ViT）和离散化码本（VQ-VAE）转换为视觉 token，与文本 token 一起送入 Transformer。</p>
+</li>
+</ul>
+<h3 id="33">3.3 预测性执行器：连接符号与现实的桥梁</h3>
+<p>生成代码只是第一步，真正的挑战在于如何鲁棒地“执行”它。执行器并非简单的 Python 解释器，而是一个与 MLLM 预测核心深度绑定的<strong>状态机</strong>。</p>
+<h4 id="-">“渲染-预测-控制”执行循环</h4>
+<div class="codehilite"><pre><span></span><code>+--------------------------------+       (L, O_t, code_context)      +--------------------------------+
+|         DSL Interpreter        |----------------------------------&gt;|       MLLM Prediction Core     |
+| (Maintains Program Counter pc) |       (Executing &#39;render()&#39;)      | (Generates multimodal output)  |
+|                                |                                   +--------------------------------+
+|  pc=2: path_to(&quot;door&quot;)         |                                                 |
+|  pc=3: render()  ---------------+                                                 |
+|  pc=4: if ...                  |                                                 v
++--------------------------------+                                   (Predicted: \hat{I}_{t+1}, \hat{G}_{t+1}, \sigma_{t+1})
+       ^                         |
+
+       ^                         |
+       |                         |
+(State Update: s_{t+1}, pc++)    |
+       |                         |
+
++--------------------------------+        (Control Command u_t)      +--------------------------------+
+|         Physical Robot         |&lt;----------------------------------|   Planning &amp; Control (Ch. 4)   |
+|     (Executes u_t, gets O_{t+1}) |                                   | (MPC/IBVS minimizes error btw  |
++--------------------------------+                                   |  O_t and \hat{I}_{t+1}, uses   |
+                                                                      |  \hat{G} for safety)            |
+                                                                      +--------------------------------+
+</code></pre></div>
+
+<ol>
+<li><strong>初始化</strong>: MLLM 根据高级指令生成完整的 DSL 程序。解释器加载程序，程序计数器 <code>pc</code> 指向第一行。</li>
+<li><strong>执行</strong>: 解释器读取 <code>pc</code> 指向的行。<ul>
+<li><strong>如果是动作原语</strong>（如 <code>path_to</code>）：解释器将其转换为一个中间目标（如一个航点或速度指令），并准备调用 <code>render()</code>。</li>
+<li><strong>如果是 <code>render()</code></strong>: 这是循环的关键。解释器将当前代码上下文（如“我即将完成 <code>path_to('door')</code> 这一步”）和当前机器状态 <code>s_t</code> 一起打包，作为查询发送给 MLLM。</li>
+</ul>
+</li>
+<li><strong>预测</strong>: MLLM 进行一次前向传播，输出对未来的多模态预测：下一关键帧 <code>\hat{I}_{t+1}</code>，几何/语义头 <code>\hat{G}_{t+1}</code>（包含深度、占据等），以及不确定性 <code>\sigma_{t+1}</code>。</li>
+<li><strong>控制</strong>: 预测结果 <code>(\hat{I}_{t+1}, \hat{G}_{t+1})</code> 被传递给下一章的规划与控制模块。该模块（例如，一个 MPC 控制器）的目标是计算出能让机器人的<strong>实际观测</strong>最快、最安全地趋近于<strong>预测观测</strong>的控制指令 <code>u_t</code>。安全约束直接来源于预测的占据栅格 <code>\hat{Occ}</code> 或法线 <code>\hat{N}</code>。</li>
+<li><strong>物理交互</strong>: 控制指令 <code>u_t</code> 被发送到底层控制器执行，机器人移动，并获得新的观测 <code>O_{t+1}</code>。</li>
+<li><strong>状态更新与循环</strong>: 解释器更新机器人状态 <code>s_{t+1}</code>，程序计数器 <code>pc</code> 递增，循环回到第 2 步，直到程序结束。</li>
+</ol>
+<blockquote>
+<p><strong>结论</strong>: 代码不仅“描述计划”，更是<strong>驱动 MLLM 做条件预测</strong>的“程序化接口”。它为无结构的感知流提供了符号化的骨架，将一个宏大的长期任务分解为一系列“预测-验证-执行”的短视窗闭环，极大地增强了系统的鲁棒性和可解释性。</p>
+</blockquote>
+<h2 id="_6">本章小结</h2>
+<p>本章深入探讨了 Code-as-Plan 范式，它通过 MLLM 生成的 DSL 代码来指导人形机器人的室内导航，实现了从简单视觉规划到复杂符号策略的飞跃。</p>
+<ul>
+<li><strong>核心思想</strong>: 利用代码的结构化、组合性和逻辑表达能力，来组织和驱动 MLLM 的视觉预测能力。</li>
+<li><strong>DSL 设计</strong>: 关键在于设计一套语义粒度适中、可通过预测接地、并支持组合的领域特定语言。<code>render()</code> 原语是连接符号与感知的核心。</li>
+<li><strong>预测性执行</strong>: 执行 DSL 代码的过程是一个紧密的“<strong>渲染-预测-控制</strong>”循环。代码行驱动 MLLM 产生条件性预测，而这些预测又成为底层控制器的直接目标和约束。</li>
+<li><strong>系统优势</strong>: 相比纯视觉计划，Code-as-Plan 提供无与伦比的<strong>可解释性</strong>（代码即日志）、<strong>鲁棒性</strong>（通过 <code>assert</code> 和条件逻辑进行失败恢复）和<strong>任务复杂度</strong>（通过组合原语解决多步、有逻辑依赖的任务）。</li>
+</ul>
+<h2 id="gotchas">常见陷阱与错误 (Gotchas)</h2>
+<ol>
+<li>
+<p><strong>陷阱：DSL 设计在抽象的光谱上走极端。</strong></p>
+<ul>
+<li><strong>错误表现</strong>:<ul>
+<li><strong>过于底层</strong>: <code>set_joint_torque(j_id, val)</code>，这强迫 MLLM 成为一个物理学家和控制理论家，它通常不擅长。</li>
+<li><strong>过于抽象</strong>: <code>navigate_safely()</code>，这给了 MLLM 一个无法操作的“逃逸出口”，使得 <code>render()</code> 难以预测出具体、有用的视觉目标。</li>
+</ul>
+</li>
+<li><strong>调试与规避</strong>: 设计原语时，应用“可验证结果”原则。一个好的原语执行后，应该能通过传感器（尤其是摄像头）明确验证其结果。<code>path_to("chair")</code> 是好的，因为你可以通过 <code>render()</code> 预测看到椅子的画面来验证。</li>
+</ul>
+</li>
+<li>
+<p><strong>陷阱：忽视了代码生成中的“幻觉”问题。</strong></p>
+<ul>
+<li><strong>错误表现</strong>: MLLM 生成了语法正确但逻辑上荒谬的代码，例如 <code>while True: move_relative(0.1, "forward")</code> 导致机器人撞墙，或者引用了环境中不存在的对象 <code>path_to("the unicorn")</code>。</li>
+<li><strong>调试与规避</strong>:<ul>
+<li><strong>静态分析</strong>: 在执行前，对生成的代码进行一次快速的静态检查。变量是否已定义？目标对象是否存在于场景知识库中？</li>
+<li><strong>受限解码 (Constrained Decoding)</strong>: 在 MLLM 生成代码时，强制其输出的 token 序列遵循 DSL 的语法范式，有效防止语法错误。</li>
+<li><strong>让 MLLM 自我批判</strong>: 在生成代码后，可以发起第二次 MLLM 调用：“请审查以下代码，识别潜在风险和不合逻辑之处。” 这利用了 LLM 的推理能力来检查其自身的生成内容。</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>
+<p><strong>陷阱：执行器与预测之间的“接地鸿沟”(Grounding Gap)。</strong></p>
+<ul>
+<li><strong>错误表现</strong>: <code>render()</code> 预测了一个理想的、畅通无阻的场景 <code>\hat{I}_{t+1}</code>，但由于物理世界的复杂性（如打滑、光照变化、动态障碍物），底层控制器无论如何也无法使实际观测 <code>I_{t+1}</code> 与之匹配。误差不断累积，最终导致任务失败。</li>
+<li><strong>调试与规弊</strong>:<ul>
+<li><strong>量化预测-现实残差</strong>: 持续监控 <code>distance(I_t, \hat{I}_t)</code>。当这个残差超过预设阈值时，意味着“意外发生”，应立即暂停当前代码执行，并触发重新规划或执行恢复子程序。</li>
+<li><strong>在不确定性上规划</strong>: <code>render()</code> 不仅要预测画面，还要预测其<strong>置信度或不确定性</strong> <code>\sigma</code>。控制器在追随时，应对高不确定性的预测区域（如远处、暗处）赋予更低的权重，甚至主动执行“信息增益”动作去观察这些区域。</li>
+<li><strong>将代码视为软性指导</strong>: 底层 MPC 不应盲目追踪预测画面。可以将画面匹配作为代价函数的一项，同时保留强烈的安全和物理约束项，确保即使预测有误，机器人也不会做出危险作。</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>
+<p><strong>陷阱：忽略了程序状态的持久化与传递。</strong></p>
+<ul>
+<li><strong>错误表现</strong>: MLLM 在生成 <code>if</code> 判断条件时，忘记了之前步骤中 <code>update_state</code> 设置的变量，导致逻辑链断裂。</li>
+<li><strong>调试与规避</strong>: MLLM 在生成每一行代码或进行 <code>render()</code> 调用时，其上下文提示（prompt）<strong>必须</strong>包含当前所有相关的状态变量和历史日志。执行器需要维护一个清晰的“状态上下文”，并将其作为每次与 MLLM 交互的一部分，确保 MLLM 具备完整的决策信息。</li>
+</ul>
+</li>
+</ol>
+            </article>
+            
+            <nav class="page-nav"><a href="chapter2.html" class="nav-link prev">← 第 2 章　视觉计划（Visual Plan）：预测的关键帧序列</a><a href="chapter4.html" class="nav-link next">第四章　规划与控制：“让预测画面成为现实” →</a></nav>
+        </main>
+    </div>
+</body>
+</html>

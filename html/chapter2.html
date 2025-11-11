@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <base href="./">
+    <title>第 2 章　视觉计划（Visual Plan）：预测的关键帧序列</title>
+    <link rel="stylesheet" href="assets/style.css">
+    <link rel="stylesheet" href="assets/highlight.css">
+    <script src="assets/script.js" defer></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$']],
+                displayMath: [['$$', '$$']],
+                processEscapes: false,
+                packages: {'[+]': ['noerrors', 'ams']}
+            },
+            options: {
+                ignoreHtmlClass: 'tex2jax_ignore',
+                processHtmlClass: 'tex2jax_process'
+            },
+            loader: {
+                load: ['[tex]/noerrors', '[tex]/ams']
+            }
+        };
+    </script>
+</head>
+<body>
+    <div class="container">
+        <nav id="sidebar" class="sidebar">
+            <div class="sidebar-header">
+                <h3>目录</h3>
+                <button id="sidebar-toggle" class="sidebar-toggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+            <div class="sidebar-search">
+                <input type="text" id="sidebar-search-input" placeholder="搜索..." autocomplete="off">
+            </div>
+            <div id="tree-container">
+                <nav class="tree-nav" role="tree">
+                    <div class="tree-item " >
+                        <a href="index.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">out 同时包含: keyframes/rollout, dsl/text, depth/occ/normal/flow/seg/sigma</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter0.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 0 章　统一抽象：预测即接口 (Prediction as Interface)</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter1.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 1 章 模型与训练：将一切化为“预测任务”</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item active" >
+                        <a href="chapter2.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 2 章　视觉计划（Visual Plan）：预测的关键帧序列</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter3.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 3 章 Code-as-Plan（伪代码）＝“预测的可执行注释”</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter4.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第四章　规划与控制：“让预测画面成为现实”</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter5.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 5 章 地图构建：预测的时空融合</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter6.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 6 章　运行时系统：调和预测的智慧与物理的节拍</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter7.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 7 章　评测指标（统一可视化/量化）</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter8.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 8 章：“最后一公里”——从原型到产品的六大关键能力</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter9.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 9 章：最小可行流程（MVP）—— 从预测到执行的完整闭环</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter10.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第十章 展望与挑战：从预测到通用物理智能</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="CLAUDE.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Untitled</span>
+                        </a>
+                    </div>
+                </nav>
+            </div>
+        </nav>
+        
+        <main class="content">
+            <article>
+                <h1 id="2-visual-plan">第 2 章　视觉计划（Visual Plan）：预测的关键帧序列</h1>
+<h2 id="_1">开篇段落</h2>
+<p>本章将深入探讨本课程体系中最具变革性的核心概念——<strong>视觉计划（Visual Plan）</strong>。在传统机器人学中，计划通常被抽象为几何实体，如一系列航点（waypoints）、多项式轨迹或速度剖面。这种抽象虽然在数学上易于处理，却在感知与执行之间制造了巨大的“语义鸿沟”。我们在此彻底颠覆这一范式，将计划重新定义为一串<strong>由模型预测的、高维度的未来关键帧序列</strong>。导航任务的本质，从“到抽象坐标 (x, y, θ)”转变为“通过一系列物理动作，使机器人<strong>亲眼看到</strong>这些预想中的画面”。这一转变意义重大：它将一个抽象、稀疏奖励的规划问题，直接转化为一个具体、稠密、可感知的视频预测任务，而这正是现代大型多模态模型（MLLM）的核心能力所在。本章的学习目标是：不仅要理解视觉计划的生成方式与评估方法，更要深刻领会这种表示法如何将规划、感知与控制无缝统一在“预测即接口”的强大哲学之下。</p>
+<h2 id="21">2.1 视觉计划的生成方式</h2>
+<p>一个视觉计划 ( P = {\hat{I}_1, \hat{I}_2, \dots, \hat{I}_K} ) 是一个时序有序的未来关键帧序列，它不仅是视觉上的“路书”，更内隐地编码了机器人的预期运动和与环境的交互。生成这些高维计划主要有三种策略，它们在计算成本、创造性与现实性之间做出了不同的权衡。</p>
+<h3 id="1-retrieval-and-recombination">1. 检索与重组 (Retrieval and Recombination)</h3>
+<p>此方法根植于一个古老而强大的思想：智能行为很大程度上是对过去成功经验的复用与组合。它将计划生成问题转化为一个高效的、有上下文感知的检索问题。</p>
+<ul>
+<li>
+<p><strong>工作原理</strong>：我们将 MLLM 的编码器用作一个“经验编码器”。它接收当前指令 ( L )、历史观测序列 ( \mathcal{O}<em t-H:t="t-H:t">{t-H:t} )，甚至包括机器人近期的动作历史 ( \mathcal{A}</em> )，将这三者联合编码成一个高维查询向量 ( q )。这个向量捕捉了“在当前情境下，根据该指令，我应该看到什么”的意图。随后，我们在一个大规模的、预先构建的视觉经验向量数据库中执行高效的近似最近邻（ANN）搜索。该数据库存储了海量历史经验元组 <code>(embedding, frame_data, context)</code> 的键值对。检索出的 K 个最相似的经验关键帧，经过必要的时序重排和姿态微调后，构成一个候选计划。</p>
+</li>
+<li>
+<p><strong>技术细节</strong>：</p>
+<ul>
+<li><strong>数据库构建</strong>：数据来源可以是人类操作、机器人自主探索，甚至是互联网视频。关键在于存储的不仅是图像，还有与之关联的指令、前后帧、机器人本体状态等上下文信息。</li>
+<li><strong>检索效率</strong>：对于亿级规模的数据库，线性搜索是不可行的。必须使用 HNSW (Hierarchical Navigable Small World) 或 Faiss 等工业级向量索引库。</li>
+</ul>
+</li>
+<li>
+<p><strong>优势</strong>：</p>
+<ul>
+<li><strong>物理真实性 (Groundedness)</strong>：由于所有候选帧均源自真实世界，因此计划天然地遵守物理定律和环境几何约束，极大地规避了生成模型的“幻觉”问题。</li>
+<li><strong>计算效率</strong>：一次编码和一次 ANN 搜索的开销，远低于从零开始生成多张高清图像。</li>
+</ul>
+</li>
+<li>
+<p><strong>局限与权衡</strong>：</p>
+<ul>
+<li><strong>泛化瓶颈</strong>：其能力上限被数据库的多样性牢牢锁定。对于从未见过的场景布局或全新的指令组合，它只能找到“最不坏”的近似，而无法真正创新。</li>
+<li><strong>“缝合”问题 (Stitching Problem)</strong>：检索到的关键帧可能来自完全不同的时空片段，直接拼接在一起可能导致视觉和几何上的不连续。需要一个轻量级的“修复”或“平滑”网络来解决过渡问题。</li>
+</ul>
+</li>
+</ul>
+<blockquote>
+<p><strong>Rule-of-Thumb</strong>：检索式方法非常适合作为“热启动”或“第一候选”生成器。即使在以生成为主的系统中，也可以先检索一个计划作为生成模型的初始条件（prompt），以引导生成过程，兼顾效率与创新。</p>
+</blockquote>
+<h3 id="2-generative">2. 生成式方法 (Generative)</h3>
+<p>这是最能体现 MLLM 强大预测能力的方法。模型不再是经验的“搬运工”，而是未来的“创造者”。</p>
+<ul>
+<li>
+<p><strong>工作原理</strong>：我们将 MLLM 作为一个条件时序生成模型。给定指令 ( L ) 和历史观测 ( \mathcal{O} )，模型直接在潜空间中“想象”并渲染出未来的关键帧序列。这通常有两种主流实现路径：</p>
+<ol>
+<li><strong>自回归模型 (Autoregressive Models)</strong>：类似于大型语言模型（如 GPT），模型将视频帧通过 VQ-VAE 等技术缩为离散的“视觉 token”序列。然后，它逐个 token 或逐个帧地预测未来。预测第 ( k ) 帧时，会将指令、历史观测以及已生成的前 ( k-1 ) 帧作为条件。</li>
+<li><strong>扩散模型 (Diffusion Models)</strong>：这种方法从一个纯高斯噪声图像开始，在多步“去噪”过程中，逐渐恢复出清晰的未来关键帧。每一步去噪都受到指令 ( L ) 和历史观测的强烈引导。扩散模型在生成高保真度和多样性方面表现卓越。</li>
+</ol>
+</li>
+<li>
+<p><strong>优势</strong>：</p>
+<ul>
+<li><strong>卓越的泛化与创造力</strong>：模型学习到的是场景、物体和动作的内在规律，而非死记硬背的实例。因此，它能为全新的环境和指令组合生成逻辑自洽、前所未见的视觉计划。</li>
+<li><strong>端到端</strong>：整个流程高度整合，避免了检索式方法中数据库维护和“缝合”等工程复杂性。</li>
+</ul>
+</li>
+<li>
+<p><strong>局限与权衡</strong>：</p>
+<ul>
+<li><strong>计算成本</strong>：生成多帧高分辨率图像是一个计算密集型任务，尤其对扩散模型，需要数十甚至上百步的迭代，对实时性要求极高的导航任务构成挑战。</li>
+<li><strong>可控性与幻觉</strong>：生成过程的随机性是一把双刃剑。它带来创造力，但也可能导致“创造”出不符合物理规律或任务逻辑的“幻觉”。如何确保生成的计划在几何上可行、物理上一致，是核心挑战。这正是 MLLM 多头预测（同时预测深度、法线等）发挥关键作用的地方。</li>
+</ul>
+</li>
+</ul>
+<h3 id="3-diverse-sampling-scoring">3. 多样性采样与评分 (Diverse Sampling + Scoring)</h3>
+<p>该策略是实践中最常用、最稳健的范式，它巧妙地将生成式模型的强大能力与优化搜索的思想相结合，形成了一个高效的“生成-测试”循环。</p>
+<ul>
+<li><strong>工作原理</strong>：此方法将规划问题视为在一个巨大的“视觉计划空间”中的搜索问题。<ol>
+<li><strong>候选生成 (Proposal Generation)</strong>：利用上述的生成式模型，通过引入随机性（例如，在自回归模型中使用较高的 temperature 或 top-p 采，在扩散模型中从不同的初始噪声开始），在一次批处理中并行生成 ( N ) 个不同的、语义上都符合指令的候选视觉计划 ( {P_1, P_2, \dots, P_N} )。</li>
+<li><strong>评估与选择 (Evaluation and Selection)</strong>：利用一个统一的评分函数 ( J(P) )（详见 2.2 节），对这 ( N ) 个候选计划进行并行打分。该函数会综合考量每个计划的目标相关性、安全性、可执行性等多个维度。</li>
+<li><strong>最终决策</strong>：选择得分最优（即代价最低）的计划 ( P^* = \arg\min_{P_i} J(P_i) ) 作为当前时刻的执行目标。</li>
+</ol>
+</li>
+</ul>
+<div class="codehilite"><pre><span></span><code>ASCII 图：多样性采样与评分流程
+
+                            +---------------------+
+[指令 L, 观测 O_t] -----&gt; | MLLM Proposal       | --(并行采样 N 次)--&gt; [P_1, P_2, ..., P_N]
+                            | Generator           |                      (N 个候选视觉计划)
+                            +---------------------+                              |
+                                                                                 | (并行评估)
+                                                                                 v
+                            +---------------------+
+                            | MLLM Multi-Head     | --&gt; [J(P_1), J(P_2), ..., J(P_N)]
+                            | Evaluator           |      (每个计划的综合代价值)
+                            +---------------------+                              |
+                                                                                 | (选择最优)
+                                                                                 v
+                                                                             [ P* ]
+                                                                      (最终执行的视觉计划)
+</code></pre></div>
+
+<ul>
+<li><strong>Rule-of-Thumb</strong>：此方法本质上是一种简化的蒙特卡洛树搜索（MCTS）或 CEM（Cross-Entropy Method）思想的体现。MLLM 在此扮演了双重角色：既是提可能解的“策略网络”，又是评估这些解好坏的“价值网络”。通过将复杂的长期规划分解为一系列短期的“生成-评估”步骤，系统获得了强大的鲁棒性和适应性。</li>
+</ul>
+<h2 id="22">2.2 计划评分：量化“好”的未来</h2>
+<p>一个视觉计划的好坏是多维度的。一个看似直达目标的计划可能充满风险，而一个安全的计划可能过于保守。我们需要一个统一的、可微的代价函数 ( J(P) ) 来量化和权衡这些因素。这个函数的设计，完美体现了“预测即接口”的理念——它的所有输入都直接来自于 MLLM 在生成计划时附带的、一次前向传播就得到的多个预测头。</p>
+<p>其通用形式如下，目标是最小化此代价：
+$$
+J(P) = \sum_{k=1}^{K}\left[w_g(k) \cdot c_{\text{goal}}(\hat{I}_k, L) + w_s(k) \cdot c_{\text{safe}}(\hat{\text{Occ}}_k, \hat{N}_k, \hat{F}_k) + w_e(k) \cdot c_{\text{exec}}(\hat{I}_{k-1}, \hat{I}_k)\right]
+$$
+其中 ( w_g, w_s, w_e ) 是可以随步数 ( k ) 动态调整的权重。</p>
+<h3 id="1-goal-congruence-cost-c_textgoal">1. 目标一致性代价 (Goal Congruence Cost), ( c_{\text{goal}} )</h3>
+<ul>
+<li><strong>含义</strong>：此项回答了核心问题：“这个计划是否在朝着正确的方向前进？”它衡量预测的关键帧 ( \hat{I}_k ) 与高级指令 ( L ) 的语义对齐程度。</li>
+<li><strong>计算</strong>：<ul>
+<li><strong>基础</strong>：最直接的方法是使用预训练的视觉-语言模型（如 CLIP, ALIGN）计算 ( \hat{I}_k ) 和 ( L ) 的嵌入向量之间的余弦距离 ( 1 - \text{cosine_similarity} )。</li>
+<li><strong>进阶</strong>：对于更复杂的、涉及状态变化的指令（如“把门打开”），简单的图文匹配是不够的。此时可以使用一个专门训练的“任务进展奖励模型”，该模型输入 ( \hat{I}_k ) 和 ( L )，输出一个标量奖励，表示在看到 ( \hat{I}_k ) 时任务完成了多少。这种模型可以通过人类偏好数据（RLHF）进行训练。</li>
+</ul>
+</li>
+<li><strong>权重调节 ( w_g(k) )</strong>：通常，我们更关心计划的最终状态。因此，权重 ( w_g(k) ) 可以随着 ( k ) 的增大而增大，即对序列末尾的关键帧给予更高的目标对齐要求。</li>
+</ul>
+<h3 id="2-safety-cost-c_textsafe">2. 安全代价 (Safety Cost), ( c_{\text{safe}} )</h3>
+<ul>
+<li><strong>含义</strong>：此项是机器人的“生存本能”，评估从当前位置到达 ( \hat{I}_k ) 的路径是否会遇到危险。它完全依赖于 MLLM 的几何和语义预测头。</li>
+<li><strong>计算</strong>：这是一个多因素的复合代价：<ul>
+<li><strong>静态碰撞风险</strong>：基于预测的 3D 占据栅格 ( \hat{\text{Occ}}_k )，将机器人的三维碰撞体模型投射到路径上，计算其与障碍物的穿透体积。体积越大，代价越高。</li>
+<li><strong>地形稳定性风险</strong>：基于预测的表面法线图 ( \hat{N}_k )，评估路径上的地面坡度、曲率和粗糙度。对于双足机器人，这可以进一步用来评估每一步落脚点的稳定性，惩罚那些可能导致滑倒或失衡的地形。</li>
+<li><strong>动态障碍物风险</strong>：基于预测的场景流 ( \hat{F}<em _text_safe="\text{safe">k )，可以推断出环境中动态物体（如行人）的未来轨迹。( c</em>} ) 会惩罚那些与这些预测轨迹在时空上发生碰撞的计划。</li>
+<li><strong>语义危险</strong>：基于预测的语义分割图 ( \hat{S}_k )，可以为特定区域（如楼梯边缘、水渍）分配固有的高风险代价。</li>
+</ul>
+</li>
+</ul>
+<h3 id="3-executability-cost-c_textexec">3. 可执行性代价 (Executability Cost), ( c_{\text{exec}} )</h3>
+<ul>
+<li><strong>含义</strong>：此项是连接高层视觉计划与底层物理控制的“现实主义”桥梁。它评估从看到 ( \hat{I}_{k-1} ) 到看到 ( \hat{I}_k ) 这一步转变，在动力学上是否可行、平顺、且能耗合理。</li>
+<li><strong>计算</strong>：<ul>
+<li><strong>逆动力学/运动学模型</strong>：一个（可能也是学习到的）逆模型可以估计实现从 ( \hat{I}_{k-1} ) 到 ( \hat{I}_k ) 的视觉变化所需要的控制指令（如机体速度、关节力矩）的大小和变化率。过大的加速度、急转弯或高力矩都会导致高代价。</li>
+<li><strong>预期跟踪误差</strong>：更简单地，可以训练一个模型来预测下游控制器（如 MPC）在尝试跟踪这一帧间过渡时的预期误差。一个难以精确实现的视觉目标，其可执行性就差，代价就高。</li>
+<li><strong>Rule-of-Thumb</strong>：此代价项对于避免生成“瞬移”或物理上不连贯的视觉计划至关重要。它确保了 MLLM 的“想象”始终被机器人的物理能力所约束。</li>
+</ul>
+</li>
+</ul>
+<blockquote>
+<p><strong>结论：</strong> 子目标的“画图”或“插图”在此框架下得到了一个严谨、量化且完全内生于 MLLM 的定义。它不再是一个需要特殊处理的独立模块，而是<strong>在指令条件下，对未来多模态证据（视觉、几何、语义）进行生成与综合评估的统一过程</strong>。这正是“预测即接口”思想的精髓所在。</p>
+</blockquote>
+<h2 id="_2">本章小结</h2>
+<ul>
+<li><strong>视觉计划的深刻定义</strong>：视觉计划不仅是“看什么”，更是对未来状态的全面、高维度的表征，内隐地包含了路径、姿态和环境交互的预期。它将高级规划问题转化为 MLLM 的原生预测任务。</li>
+<li><strong>生成策略的权衡</strong><ol>
+<li><strong>检索式</strong>：保证物理真实性，计算高效，但牺牲了泛化能力。</li>
+<li><strong>生成式</strong>：提供无限的创造性和泛化能力，但面临计算成本和“幻觉”的挑战。</li>
+<li><strong>多样性采样+评分</strong>：是工程实践中的黄金标准，通过“生成-测试”循环，在创新性、安全性与计算可行性之间取得了最佳平衡。</li>
+</ol>
+</li>
+<li><strong>评分函数的统一性</strong>：代价函数 ( J(P) ) 是整个系统的“大脑皮层”，它利用 MLLM 一次前向传播产出的所有预测头（视觉、深度、占据、法线、光流等），从<strong>目标一致性</strong>、<strong>安全性</strong>和<strong>可执行性</strong>三大维度对未来进行全面的量化评估，使得规划过程可解释、可优化。</li>
+<li><strong>核心思想的体现</strong>：本章的所有内容，从计划的生成到评估，都未引入任何与 MLLM 预测无关的外部模块。整个视觉规划循环，都是 MLLM 自身能力的调用与组合，是“预测即接口”理念最纯粹、最强有力的展示。</li>
+</ul>
+<h2 id="gotchas">常见陷阱与错误 (Gotchas)</h2>
+<ol>
+<li>
+<p><strong>生成幻觉 (Generative Hallucination)</strong></p>
+<ul>
+<li><strong>现象</strong>：模型生成了视觉上看似合理，但三维几何或物理上完全错误的场景。例如，一个看似宽敞的门洞，其预测的深度图 ( \hat{D} ) 却显示它比机器人还窄；或者预测了一个平坦的地面，但法线图 ( \hat{N} ) 却显示这是一个陡坡。</li>
+<li><strong>调试与规避</strong>：<ul>
+<li><strong>训练期</strong>：在训练目标中加入<strong>跨头一致性损失 (Cross-Head Consistency Loss)</strong>。例如，从预测深度图渲染出的点云，其表面法线应与预测的法线图一致；预测的占据图也应与深度图的光线投射结果一致。这种自监督信号能有效约束模型的“想象力”。</li>
+<li><strong>评估期</strong>：在评分函数 ( J(P) ) 中，显式加入一个惩罚项，惩罚不同预测头之间的不一致性。同时，利用模型输出的像素级不确定性 ( \sigma )，对那些模型自己都“不确定”的预测区（高 ( \sigma ) 值）赋予更高的安全代价。</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>
+<p><strong>语义漂移 (Semantic Drift)</strong></p>
+<ul>
+<li><strong>现象</strong>：在生成长序列计划 ( K ) 较大时，模型可能会“忘记”最初的指令。例如，指令是“去办公室找我的红色杯子”，计划初期正确地走向办公室，但后期可能被办公室里的其他有趣物体（如一本书）吸引，最终生成的关键帧聚焦于书而非杯子。</li>
+<li><strong>调试与规避</strong>：<ul>
+<li><strong>注意力机制</strong>：检查并可能增强 MLLM 的 Transformer 结构中，文本指令 ( L ) 对每一帧生成步骤的交叉注意力权重。确保指令的“控制力”不会随时间衰减。</li>
+<li><strong>引导式生成 (Guided Generation)</strong>：在生成过程的每一步，除了自回归的条件外，都额外注入一个与指令相关的引导信号（类似于扩散模型中的 Classifier-Free Guidance）。这会持续地将生成过程“拉回”到与指令最相关的语义轨道上。</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>
+<p><strong>静态世界谬误 (Static World Fallacy)</strong></p>
+<ul>
+<li><strong>现象</strong>：系统耗费大量计算资源生成了一个完美的、长达10秒的视觉计划。但在执行到第2秒时，一个同事走过挡住了路。由于计划是固定的，机器人要么停下，要么（更糟地）试图继续执行一个已经失效的计划，导致行为异常。</li>
+<li><strong>调试与规避</strong>：<ul>
+<li><strong>滚动时域规划 (Receding Horizon Planning)</strong>：这是唯一的正确做法。视觉计划<strong>必须</strong>以高频（例如 2-5 Hz）持续地进行重规划。机器人<strong>永远只执行当前最优计划 ( P^* ) 的第一步或第一个短片段</strong>，然后在下一个规划周期，基于最新的观测，重新进行完整的“采样-评分-选择”流程。这使得系统能够对环境的动态变化做出快速、自然的反应。</li>
+<li><strong>计划惯性</strong>：为了避免机器人行为过于“神经质”（即每一步都选择一个与上一步完全不同的计划），可以在评分函数中加入一项“计划相似性”励，鼓励新计划与旧计划在初始部分保持一定的一致性。</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>
+<p><strong>评分权重失衡 (Miscalibrated Scoring Weights)</strong></p>
+<ul>
+<li><strong>现象</strong>：权重 ( w_g, w_s, w_e ) 的设置是艺术而非科学，失衡会导致机器人性格极端。例如，安全权重 ( w_s ) 过高，机器人会变成“偏执狂”，在绝对开阔地带也会因微小的预测噪声而犹豫不决；目标权重 ( w_g ) 过高，则会变成“莽夫”，为了尽快看到目标而不惜代价。</li>
+<li><strong>调试与规避</strong>：<ul>
+<li><strong>系统化调参</strong>：不要手动猜测。可以使用自动化超参优化工具（如 Optuna），定义一个包含任务成功率、安全性和效率的综合评价指标，让算法来搜索最优的权重组合。</li>
+<li><strong>从数据中学习权重</strong>：更高阶的方法是，让权重本身也成为一个小型神经网络的输出，该网络输入当前状态和指令，动态地决定不同代价项的重要性。例如，在狭窄环境中，自动提高安权重。这个权重网络可以通过模仿学习或强化学习进行训练。</li>
+<li><strong>可视化调试</strong>：开发一个可视化界面，实时展示排名前几的候选计划，并用不同颜色或条形图展示它们的 ( c_{\text{goal}}, c_{\text{safe}}, c_{\text{exec}} ) 分项得分。这对于直观理解机器人为何做出某个决策至关重要。</li>
+</ul>
+</li>
+</ul>
+</li>
+</ol>
+            </article>
+            
+            <nav class="page-nav"><a href="chapter1.html" class="nav-link prev">← 第 1 章 模型与训练：将一切化为“预测任务”</a><a href="chapter3.html" class="nav-link next">第 3 章 Code-as-Plan（伪代码）＝“预测的可执行注释” →</a></nav>
+        </main>
+    </div>
+</body>
+</html>

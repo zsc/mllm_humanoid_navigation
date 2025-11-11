@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <base href="./">
+    <title>第 0 章　统一抽象：预测即接口 (Prediction as Interface)</title>
+    <link rel="stylesheet" href="assets/style.css">
+    <link rel="stylesheet" href="assets/highlight.css">
+    <script src="assets/script.js" defer></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$']],
+                displayMath: [['$$', '$$']],
+                processEscapes: false,
+                packages: {'[+]': ['noerrors', 'ams']}
+            },
+            options: {
+                ignoreHtmlClass: 'tex2jax_ignore',
+                processHtmlClass: 'tex2jax_process'
+            },
+            loader: {
+                load: ['[tex]/noerrors', '[tex]/ams']
+            }
+        };
+    </script>
+</head>
+<body>
+    <div class="container">
+        <nav id="sidebar" class="sidebar">
+            <div class="sidebar-header">
+                <h3>目录</h3>
+                <button id="sidebar-toggle" class="sidebar-toggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+            <div class="sidebar-search">
+                <input type="text" id="sidebar-search-input" placeholder="搜索..." autocomplete="off">
+            </div>
+            <div id="tree-container">
+                <nav class="tree-nav" role="tree">
+                    <div class="tree-item " >
+                        <a href="index.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">out 同时包含: keyframes/rollout, dsl/text, depth/occ/normal/flow/seg/sigma</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item active" >
+                        <a href="chapter0.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 0 章　统一抽象：预测即接口 (Prediction as Interface)</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter1.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 1 章 模型与训练：将一切化为“预测任务”</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter2.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 2 章　视觉计划（Visual Plan）：预测的关键帧序列</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter3.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 3 章 Code-as-Plan（伪代码）＝“预测的可执行注释”</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter4.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第四章　规划与控制：“让预测画面成为现实”</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter5.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 5 章 地图构建：预测的时空融合</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter6.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 6 章　运行时系统：调和预测的智慧与物理的节拍</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter7.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 7 章　评测指标（统一可视化/量化）</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter8.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 8 章：“最后一公里”——从原型到产品的六大关键能力</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter9.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 9 章：最小可行流程（MVP）—— 从预测到执行的完整闭环</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter10.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第十章 展望与挑战：从预测到通用物理智能</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="CLAUDE.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Untitled</span>
+                        </a>
+                    </div>
+                </nav>
+            </div>
+        </nav>
+        
+        <main class="content">
+            <article>
+                <h1 id="0-prediction-as-interface">第 0 章　统一抽象：预测即接口 (Prediction as Interface)</h1>
+<h2 id="_1">开篇段落</h2>
+<p>欢迎来到《基于视频预测 MLLM 的 Humanoid 室内导航算法公开课》。在本章，我们将奠定整个课程的理论基石——一个极具颠覆性但又异常简洁的统一抽象范式：“预测即接口”(Prediction as Interface)。在传统的机器人学大厦中，导航能力被精心划分为感知、建图、定位、规划、控制等独立楼层，每个楼层都有其专用的工具和理论，通过狭窄的楼梯（接口）相连。这种“分而治之”的模块化策略在过去几十年中取得了巨大成功，但也日益暴露出其内在的局限性：接口脆弱、信息在传递中层层衰减、以及语义与几何世界之间的鸿难以逾越。本章的目标是引领您拆解这栋旧建筑，并基于一个单一而强大的地基——<strong>条件生成式预测</strong>——来重新构想整个系统。学完本章，您将深刻理解如何将几乎所有导航子任务<strong>归约 (reduce)</strong> 为一个统一的核心问题：“在给定自然语言指令和多模态历史观测的条件下，预测未来最可能或最期望的感官数据流与程序化描述”，并领会为何一个强大的视频预测 MLLM 能够成为驱动通用人形机器人（VLA）所有能力的中央引擎。</p>
+<h2 id="_2">文字论述</h2>
+<h3 id="1">1. 传统范式的黄昏：级联系统的内在瓶颈</h3>
+<p>让我们首先深入剖析经典导航范式的瓶颈，这不仅是为了回顾历史，更是为了理解新范式试图解决的根本性问题。经典范式，通常被称为“感知-规划-行动”循环，其信息流可以被更细致地描绘为：</p>
+<div class="codehilite"><pre><span></span><code>            +----------------+     +----------------+
+指令 ---&gt;    |  任务规划器     | --&gt; |   全局规划器    |
+(&quot;去厨房&quot;)   | (行为树/FSM)   |     |  (A*/RRT*)   |
+            +----------------+     +-------|--------+
+                                           | (路径)
+                                           v
++-----------+    +-----------+      +----------------+    +-----------+    +----------+
+| 传感器     | -&gt; | SLAM/定位 | ---&gt; |   局部规划器    | -&gt; |   控制器    | -&gt; |   执行器  |
+| (图像,IMU) |    | (几何地图) |      | (DWA/TEB)    |    | (MPC/WBC) |    |  (电机)   |
++-----------+    +-----------+      +----------------+    +-----------+    +----------+
+</code></pre></div>
+
+<p>这个精心设计的级联系统面临四大核心挑战：</p>
+<ol>
+<li>
+<p><strong>接口的“窄带”问题 (Narrow Bandwidth Interfaces)</strong>: 每个模块间的接口都是人为定义的、高度抽象化的数据结构。例如，SLAM 模块将丰富的、百万像素级的图像压缩成稀疏的点云或二维栅格地图，再传递给规划器。这个过程中，关于物体材质、光照、可交互性等海信息被永久性地丢弃了。规划器面对的只是一个“死”的几何世界，无法理解“绕过那滩水渍”或“从打开的门通过”这类需要丰富视觉上下文的指令。</p>
+</li>
+<li>
+<p><strong>误差的级联放大 (Cascaded Error Amplification)</strong>: 这是一个典型的“垃圾进，垃圾出”问题，但效应被流水线放大了。定位的微小误差，会导致局部规划器在错误的位姿下进行决策；规划出的路径如果与真实环境有细微偏差，会导致控制器产生不必要的急动或振荡。由于缺乏一个端到端的反馈机制来整体优化系统，误差在链条中单向流动并累积。</p>
+</li>
+<li>
+<p><strong>语义鸿沟 (The Semantic Gap)</strong>: 系统最上层的自然语言指令与最底层的几何世界之间存在巨大的鸿沟。将“帮我找到我的眼镜”这样的指令转化为地图上的一个 <code>(x, y)</code> 坐标，需要复杂的语义理解、物体识别和推理模块，这些模块本身就是巨大的挑战，并且与导航主干流程是“外挂”上去的，结合得非常生硬。</p>
+</li>
+<li>
+<p><strong>泛化与适应性的困境 (Struggles with Generalization and Adaptation)</strong>: 对于楼梯、动态人群、可开关的门、非刚性障碍物等复杂场景，传统方法往往需要设计专门的检测器和行为逻辑（例如，“楼梯攀爬模式”、“开门状态机”）。这些“补丁式”的解决方案难以扩展，每遇到一种新情况，系统都需要一次“手动升级”，缺乏对未见场景的自主适应能力。</p>
+</li>
+</ol>
+<h3 id="2">2. 新范式：预测作为统一的生成式接口</h3>
+<p>现在，让我们推倒重来。新范式的核心思想是，用一个单一的、生成式的<strong>世界模型 (World Model)</strong> 来取代上述整个级联系统。这个世界模型由一个基于视频预测的多模态语言模型 (MLLM) 充当。它的职责不再是“分析”过去，而是“生成”未来。</p>
+<p>这个模型的核心任务只有一个：<strong>在给定上下文的条件下，对“接下来会发生什么？”这个问题，给出一个多模态的、概率性的回答。</strong></p>
+<p><strong>输入 (Inputs) - 模型的“已知世界”:</strong></p>
+<ol>
+<li><strong>文本指令 (L)</strong>: 形式自由、语义丰富的用户命令。例如：“去二楼书房那个靠窗的座位，小心别碰到地上的箱子。”</li>
+<li><strong>历史观测 ((\mathcalO_{t-H:t}))</strong>: 一个包含高维传感器数据的时间序列窗口，它构成了机器人的“短期记忆”。<ul>
+<li><strong>外部感知 (Exteroception)</strong>: 图像 (I)、深度 (D)、激光雷达点云等。</li>
+<li><strong>本体感知 (Proprioception)</strong>: IMU 数据、关节角度/速度、足端接触力/扭矩。</li>
+<li><strong>Rule-of-Thumb</strong>: 历史观测窗口 (H) 的大小是一个关键超参数。对于动态避障，(H) 可能只需零点几秒；对于理解意图和执行长序列任务，(H) 可能需要数十秒。</li>
+</ul>
+</li>
+</ol>
+<p><strong>统一输出 (Unified Outputs) - 模型的“想象未来”:</strong></p>
+<p>至关重要的是，以下所有输出都是由<strong>同一次前向传播</strong>并行生成的，它们共享同一个底层的、大的跨模态表征。</p>
+<ol>
+<li>
+<p><strong>未来视频/关键帧 ((\hat{I}_{t+1:t+H}))</strong>: 这是最直观的预测。模型“想象”出机器人如果执行某个动作序列，在未来 (H) 步内会“看到”什么。这可以是密集的视频流（用于短期控制），也可以是几个稀疏但表征任务进度的关键帧 (keyframes)（用于长期规划）。关键帧本身就是一种强大的、可理解的中间目标表示。</p>
+</li>
+<li>
+<p><strong>未来几何/语义头 ((\hat{D}, \hat{\text{Occ}}, \hat{N}, \hat{F}, \hat{S}, \sigma))</strong>: 与每一帧预测的视频 (\hat{I}) 对齐，模型同时输出像素级的、结构化的“物理世界”和“语义世界”的预测。</p>
+<ul>
+<li>(\hat{D}) (深度): 提供三维结构，是构建局部地图和进行碰撞检测的基础。</li>
+<li>(\hat{\text{Occ}}) (3D 占据): 直接预测空间中哪些体素是空闲的、被占据的，甚至是被动态物体占据的。这比从深度图后处理得到的占据信息更直接、更鲁棒。</li>
+<li>(\hat{N}) (表面法线): 对人形机器人至关重要，它直接关系到脚底接触面的稳定性和摩擦力，是安全落脚点规划的核心输入。</li>
+<li>(\hat{F}) (场景流): 预测世界中每个像素点的三维运动矢量。这不仅能用于避开移动障碍物，还能用于预测人群的意图，实现更“社会化”的导航。</li>
+<li>(\hat{S}) (语义分割): 为每个像素打上类别标签（门、椅子、人），直接将语义信息与几何信息绑定。</li>
+<li>(\sigma) (不确定性): 这是将生成模型应用于现实世界的<strong>安全阀</strong>。模型对每个像素的每个预测（深度、占据、法线等）都输出一个不确定性度量。高不确定性区域（如反光地面、暗处、被遮挡区域）在规划时应被赋予极高的代价值，或者触发主动感知行为（“凑近点看清楚”）。</li>
+</ul>
+</li>
+<li>
+<p><strong>未来文字/代码头</strong>: 这是连接符号世界和物理世界的桥梁，提供对预测的解释、摘要和程序化控制。</p>
+<ul>
+<li><strong>规划要点 (Planning Summary)</strong>: “好的，我将首先穿过客厅，然后右转进入走廊。预计门是开着的。” 这使得人类可以监督和理解机器人的“意图”。</li>
+<li><strong>状态解释 (State Explanation)</strong>: “前方检测到拥挤，我预测等待3秒后通道会变宽。” 这为机器人的行为提供了即时、可理解的理由。</li>
+<li><strong>可执行伪代码 (Domain-Specific Language, DSL)</strong>: MLLM 不仅生成计划的自然语言描述，还生成一个结构化的、可由机器人底层执行器解释的程序。这比纯自然语言更精确，比传统状态机更灵活。</li>
+</ul>
+</li>
+</ol>
+<h3 id="3-the-reduction-rule-in-depth">3. 归约法则：万物皆预测 (The Reduction Rule in Depth)</h3>
+<p>“预测即接口”的真正威力在于，它提供了一个统一的视角来消解传统机器人学中的各种独立问题。以下是更深入的剖析：</p>
+<ul>
+<li>
+<p><strong>“子目标设定” (Sub-goaling) → “基于指令的条件图像生成”</strong></p>
+<ul>
+<li><strong>传统范式</strong>: 规划器在抽象的地图上选择一个 <code>(x, y, θ)</code> 航点。这个航点与机器人的实际感官输入完全脱节。</li>
+<li><strong>预测范式</strong>: 当给定指令“去沙发那里”，MLLM 的任务是<strong>生成一张或多张“机器人视角下，成功到达沙发时应该看到的画面”</strong>。这个“目标图像”是一个极其丰富的、自洽的目标表示。它包含了目标物体的外观、相对姿态、周围环境的上下文。后续的控制任务（详见第4章）就变成了一个定义明确的“视觉伺服”问题：控制机器人，使其当前视野不断逼近这个预测的目标图像。这天然地解决了语义到几何的转换问题。</li>
+</ul>
+</li>
+<li>
+<p><strong>“路径/可达性评估” (Path Evaluation) → “多世界线想象与评估”</strong></p>
+<ul>
+<li><strong>传统范式</strong>: 在代价地图上搜索一条几何上无碰撞且最短的路径。它无法评估路径的“舒适度”、“安全性”（例如，是否离悬崖太近）或“社会合规性”（例如，是否穿过人群）。</li>
+<li><strong>预测范式</strong>: 评估一条候选路径（或一个动作序列）的好坏，等同于让 MLLM 在这条路径的条件下进行“精神漫游” (mental rollout)。模型会生成沿途的视频序列和对应的几何/语义头。我们可以直接在这些<strong>想象出的未来</strong>中进行评估：(\hat{\text{Occ}}) 序列中是否有碰撞？(\hat{N}) 序列中是否有过大的坡度？(\hat{F}) 序列中是否与预测的人群轨迹冲突？这是一种基于<strong>未来模拟</strong>的、富含语义的评估，远比基于静态代价地图的评估强大。</li>
+</ul>
+</li>
+<li>
+<p><strong>“地图构建” (Map Building) → “对多模态预测证据的持续性贝叶斯融合”</strong></p>
+<ul>
+<li><strong>传统范式</strong>: SLAM 是一个独立的、庞大的优化问题，旨在从历史观测中重建一个几何一致的地图。</li>
+<li><strong>预测范式</strong>: 地图不再是一个需要从头“求解”的东西，而是对 MLLM 每一帧<strong>预测证据</strong>（(\hat{D}, \hat{\text{Occ}}, \hat{S}) 等，并由 (\sigma) 加权）进行时空融合的<strong>产品</strong>。可以将其理解为一个三维数据结构（如TSDF Volume），它不断地吸收来自 MLLM 的、带有置信度的“世界应该是什么样子”的先验知识。地图因此成为一个“活”的、不断根据最新预测进行更新的信念状态表示。</li>
+</ul>
+</li>
+<li>
+<p><strong>“代码规划” (Code Planning) → “生成驱动条件预测的自洽程序”</strong></p>
+<ul>
+<li><strong>传统范式</strong>: 行为逻辑由工程师手写在行为树或状态机中，僵化且难以维护。</li>
+<li><strong>预测范式</strong>: MLLM 直接生成一段 DSL 代码。这段代码不仅仅是计划的描述，它本身就是一个<strong>控制流</strong>，主动地调用 MLLM 的预测能力来验证和推进自身。</li>
+</ul>
+</li>
+</ul>
+<div class="codehilite"><pre><span></span><code><span class="c1"># Generated DSL by MLLM</span>
+<span class="mi">1</span><span class="p">:</span> <span class="n">goal</span> <span class="o">=</span> <span class="n">find_object</span><span class="p">(</span><span class="s2">&quot;door&quot;</span><span class="p">)</span>
+<span class="mi">2</span><span class="p">:</span> <span class="n">move_to</span><span class="p">(</span><span class="n">goal</span><span class="o">.</span><span class="n">center</span><span class="p">,</span> <span class="n">clearance</span><span class="o">=</span><span class="mf">0.8</span><span class="p">)</span>
+<span class="mi">3</span><span class="p">:</span> <span class="c1"># &#39;render&#39; is a special call to the MLLM itself</span>
+<span class="mi">4</span><span class="p">:</span> <span class="n">predicted_state</span> <span class="o">=</span> <span class="n">render</span><span class="p">(</span><span class="n">expected</span><span class="o">=</span><span class="s2">&quot;door_in_front&quot;</span><span class="p">)</span> 
+<span class="mi">5</span><span class="p">:</span> <span class="k">assert</span><span class="p">(</span><span class="n">predicted_state</span><span class="o">.</span><span class="n">door</span><span class="o">.</span><span class="n">is_open</span><span class="p">,</span> <span class="s2">&quot;Door is closed, replanning.&quot;</span><span class="p">)</span>
+<span class="mi">6</span><span class="p">:</span> <span class="n">pass_through</span><span class="p">(</span><span class="n">goal</span><span class="p">)</span>
+</code></pre></div>
+
+<div class="codehilite"><pre><span></span><code><span class="w">    </span><span class="n">第</span><span class="w"> </span><span class="mi">4</span><span class="w"> </span><span class="n">行的</span><span class="w"> </span><span class="n n-Quoted">`render()`</span><span class="w"> </span><span class="n">是关键。它命令</span><span class="w"> </span><span class="n">MLLM：“请根据你到目前为止的计划，预测一下执行到这一步时，世界应该是什么样子”。然后第</span><span class="w"> </span><span class="mi">5</span><span class="w"> </span><span class="n">行的</span><span class="w"> </span><span class="n n-Quoted">`assert`</span><span class="w"> </span><span class="n">语句将这个</span><span class="o">**</span><span class="n">预测</span><span class="o">**</span><span class="n">与</span><span class="o">**</span><span class="n">真实观测</span><span class="o">**</span><span class="n">进行比较。这种“生成</span><span class="o">-</span><span class="n">预测</span><span class="o">-</span><span class="n">断言”的循环，使得计划具备了强大的自我修正和对意外情况的鲁棒性。</span>
+</code></pre></div>
+
+<p>这个统一框架的信息流可以更形象地表示为：</p>
+<div class="codehilite"><pre><span></span><code>+------------------------------------------------------+
+| Context: (Text Instruction L, Observation History O) |
++--------------------------|---------------------------+
+                           |
+                           v
++------------------------------------------------------+
+|            Core MLLM (Generative World Model)          |
+|                  (One Forward Pass)                    |
++--------------------------|---------------------------+
+
++--------------------------|---------------------------+
+           |---------------|---------------|
+
+           v               v               v
++----------------+ +----------------+ +----------------+
+| Future Video   | | Future Geo/Sem | | Future Text/   |
+| (Keyframes,    | | (D,Occ,N,F,S,σ)| | DSL, Summaries |
+| Rollouts)      | +----------------+ +----------------+
++----------------+         |               |
+
++----------------+         |               |
+         |                 |               |
+
+         v                 v               v
++----------------+ +----------------+ +----------------+
+| Consumer #1:   | | Consumer #2:   | | Consumer #3:   |
+| Visual Servoing| | Map Fusion &amp;   | | Execution &amp;    |
+| / MPC          | | Safety Monitor | | Verification   |
++----------------+ +----------------+ +----------------+
+</code></pre></div>
+
+<h2 id="_3">本章小结</h2>
+<p>本章，我们深入探讨了“预测即接口”这一核心思想，它不仅是一种技术方案，更是一种构建复杂智能体系统的哲学。</p>
+<ul>
+<li><strong>核心理念</strong>: 放弃将机器人导航问题分解为一系列独立的、串联的模块。取而代之，将所有子任务——从高级规划到低反应——全部归约为对一个统一生成式世界模型的<strong>条件预测查询</strong>。</li>
+<li><strong>统一模型</strong>: 一个基于视频预测的 MLLM 是系统的唯一“大脑”。它接收自然语言和历史感官数据，并生成对未来的多模态想象。</li>
+<li><strong>统一输出</strong>: 通过一次前向传播，模型并行地解码出未来视频、像素级几何/语义信息（带有不确定性），以及可解释的文本和可执行的代码。这种多头输出为所有下游任务提供了统一、丰富、自洽的接口。</li>
+<li><strong>归约法则</strong>: 我们详细阐述了如何将子目标设定、路径评估、地图构建和代码规划等经典问题，重新表述为不同形式的预测任务，从而消除了传统范式中的语义鸿沟和接口瓶颈。</li>
+<li><strong>范式转变</strong>: 系统的设计哲学从“设计多个专用算法并费力集成”转变为“<strong>训练一个强大的通用世界模型，并通过不同的查询方式来消费其预测能力</strong>”。</li>
+</ul>
+<h2 id="gotchas">常见陷阱与错误 (Gotchas)</h2>
+<ol>
+<li>
+<p><strong>“开放世界的幻想” vs “封闭训练数据的现实” (The Open-World Illusion)</strong></p>
+<ul>
+<li><strong>陷阱</strong>: 误以为一个强大的 MLLM 天然就能处理所有未见过的场景和物体。模型的预测能力严格受限于其训练数据的广度和多样性。一个只在办公室环境中训练的模型，在被部署到工厂或户外时，其预测可能会产生离奇的、灾难性的错误。</li>
+<li><strong>调试技巧</strong>: 必须建立严格的<strong>分布外 (OOD) 检测</strong>机制。监控预测的不确定性 ((\sigma)) 和多样性（多次采样预测结果的一致性）是关键。当模型输出的预测具有高方差或高不确定性时，系统应立即切换到更保守的行为模式（如减速、请求人类帮助），并触发数据收集流程，将这些“意外”场景加入到未来的训练集中。</li>
+</ul>
+</li>
+<li>
+<p><strong>“预测即规划”的误解 (Confusing Prediction with Planning)</strong></p>
+<ul>
+<li><strong>陷阱</strong>: 认为 MLLM 生成的单一最优预测就是最终的计划。未来是多模态的（一个路口，人可以左转也可以右转），一个好的规划器必须考虑多种可能性。</li>
+<li><strong>调试技巧</strong>: 不要只进行一次贪婪的解码。应当采用<strong>集束搜索 (Beam Search)</strong> 或<strong>多样性采样 (Diverse Sampling)</strong> 来生成多个不同的未来预测（即多个“世界线”）。然后，一个独立的评估模块（或者 MLLM 自身的一个价值头）根据任务目标和安全约束对这些“世界线”进行打分，选择最优的一个执行。这才是完整的“预测-评估-选择”规划流程。</li>
+</ul>
+</li>
+<li>
+<p><strong>忽视物理约束的“漂浮机器人”综合症 (The "Floating Robot" Syndrome)</strong></p>
+<ul>
+<li><strong>陷阱</strong>: 视频预测模型本质上学习的是像素演化的模式，它可能不包含对机器人动力学、运动学或接触物理的精确知识。模型可能会预测出一个在视觉上连贯，但在物理上不可能实现的动作序列（例如，瞬间加速、穿墙而过、在光滑表面上稳定站立）。</li>
+<li><strong>调试技巧</strong>: 必须将 MLLM 的预测作为<strong>目标</strong>或<strong>代价函数</strong>，而不是直接的控制指令。下游的控制器（如 MPC 或全身控制 WBC）负责将这个“视觉目标”转化为符合机器人动力学和环境约束的实际电机指令。例如，MLLM 预测了一个理想的落脚点图像，但WBC会检查该落脚点的坡度（来自(\hat{N})预测）和摩擦系数，如果不可行则会拒绝或修正该目标。</li>
+</ul>
+</li>
+<li>
+<p><strong>因果混淆 (Causal Confusion)</strong></p>
+<ul>
+<li><strong>陷阱</strong>: 模型在训练数据中学习到了相关性，而非因果性。例如，模型可能学到“每次看到门把手转动，门就会打开”，但它不理解是“转动门把手”这个<strong>动作导致</strong>了“门打开”这个结果。因此，它可能无法主动生成“转动门把手”的动作来开门。</li>
+<li><strong>调试技巧</strong>: 训练数据中必须包含大量的、带有明确动作标签的交互数据（“action-conditioned video”）。通过在动作 (a_t) 的条件下预未来 (I_{t+1})，模型才能学习到动作与结果之间的因果关系。对于需要主动交互的任务，DSL 的设计也至关重要，它提供了 <code>grasp()</code>, <code>push()</code>, <code>rotate()</code> 等具有明确因果含义的原子操作。</li>
+</ul>
+</li>
+</ol>
+            </article>
+            
+            <nav class="page-nav"><a href="index.html" class="nav-link prev">← out 同时包含: keyframes/rollout, dsl/text, depth/occ/normal/flow/seg/sigma</a><a href="chapter1.html" class="nav-link next">第 1 章 模型与训练：将一切化为“预测任务” →</a></nav>
+        </main>
+    </div>
+</body>
+</html>

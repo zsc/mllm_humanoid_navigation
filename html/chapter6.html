@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <base href="./">
+    <title>第 6 章　运行时系统：调和预测的智慧与物理的节拍</title>
+    <link rel="stylesheet" href="assets/style.css">
+    <link rel="stylesheet" href="assets/highlight.css">
+    <script src="assets/script.js" defer></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$']],
+                displayMath: [['$$', '$$']],
+                processEscapes: false,
+                packages: {'[+]': ['noerrors', 'ams']}
+            },
+            options: {
+                ignoreHtmlClass: 'tex2jax_ignore',
+                processHtmlClass: 'tex2jax_process'
+            },
+            loader: {
+                load: ['[tex]/noerrors', '[tex]/ams']
+            }
+        };
+    </script>
+</head>
+<body>
+    <div class="container">
+        <nav id="sidebar" class="sidebar">
+            <div class="sidebar-header">
+                <h3>目录</h3>
+                <button id="sidebar-toggle" class="sidebar-toggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+            <div class="sidebar-search">
+                <input type="text" id="sidebar-search-input" placeholder="搜索..." autocomplete="off">
+            </div>
+            <div id="tree-container">
+                <nav class="tree-nav" role="tree">
+                    <div class="tree-item " >
+                        <a href="index.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">out 同时包含: keyframes/rollout, dsl/text, depth/occ/normal/flow/seg/sigma</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter0.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 0 章　统一抽象：预测即接口 (Prediction as Interface)</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter1.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 1 章 模型与训练：将一切化为“预测任务”</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter2.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 2 章　视觉计划（Visual Plan）：预测的关键帧序列</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter3.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 3 章 Code-as-Plan（伪代码）＝“预测的可执行注释”</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter4.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第四章　规划与控制：“让预测画面成为现实”</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter5.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 5 章 地图构建：预测的时空融合</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item active" >
+                        <a href="chapter6.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 6 章　运行时系统：调和预测的智慧与物理的节拍</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter7.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 7 章　评测指标（统一可视化/量化）</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter8.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 8 章：“最后一公里”——从原型到产品的六大关键能力</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter9.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 9 章：最小可行流程（MVP）—— 从预测到执行的完整闭环</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter10.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第十章 展望与挑战：从预测到通用物理智能</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="CLAUDE.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Untitled</span>
+                        </a>
+                    </div>
+                </nav>
+            </div>
+        </nav>
+        
+        <main class="content">
+            <article>
+                <h1 id="6">第 6 章　运行时系统：调和预测的智慧与物理的节拍</h1>
+<h2 id="_1">开篇段落</h2>
+<p>在前面的章节中，我们构建了一个宏大而统一的理论框架，将导航的几乎所有方面都归约为一个核心的预测任务。然而，理论的优雅必须经受现实世界物理约束的严酷考验。一个拥有强大预测能力的 MLLM，其本质是在一个非确定性、异步的世界中进行推理；而一个双足机器人，则必须在一个确定性、硬实时的世界中维持平衡。本章的目标，正是要在这两个截然不同的世界之间，构建一座坚固而灵活的桥梁。我们将深入剖析一个分层的多速率运行时系统，探讨其背后的设计哲学，并建立一套“优降级”（Graceful Degradation）的完备策略。这不仅关乎让算法“跑起来”，更关乎如何在有限的计算预算下，智能地分配“思考”的资源，确保机器人在任何情况下都能保持安全、稳定与使命必达。</p>
+<h2 id="_2">文字论述</h2>
+<p>成功的机器人系统，本质上是一场对“时间”和“信息”的精妙管理。高层决策需要时间来酝-酿-复杂的推理，而底层物理交互则要求毫秒级的即时响应。我们的“预测即接口”框架，通过将 MLLM 的输出视为一种可按需调用的“未来信息服务”，天然地支持了这种分层、解耦的运行时架构。</p>
+<h3 id="1">1. 频率分层：机器人思考与反应的交响乐</h3>
+<p>我们将整个系统解耦为三个紧密协作但运行在不同时钟域的层级。这种分离不仅是工程上的需要，更是控制理论中“时间尺度分离”（Timescale Separation）原则的体现：上层控制器可以视下层为一个能“瞬时”响应其指令的理想执器，从而极大地简化了设计。</p>
+<div class="codehilite"><pre><span></span><code>      +-------------------------------------------------------------+
+      |   高层：战略与语义层 (Strategic &amp; Semantic Layer)             |
+      |   ~ 2-5 Hz (异步, 事件驱动)                                   |
+      | - MLLM 核心推理：生成视觉计划 (Visual Plan)、代码计划 (DSL) |
+      | - 输入：长期指令 (L), 历史观测 (O)                            |
+      | - 输出：对未来的“意图”和“信念” (关键帧序列, 代码块)            |
+      +-------------------------------------------------------------+
+                           |
+                           | (信息流：语义目标，如 &quot;下一个关键帧&quot; 或 &quot;执行 move()&quot;)
+                           v
+      +-------------------------------------------------------------+
+      |   中层：战术与几何层 (Tactical &amp; Geometric Layer)             |
+      |   ~ 20-50 Hz (软实时)                                         |
+      | - 将图转化为具体轨迹：潜空间 MPC, IBVS, 脚印规划器        |
+      | - 融合 MLLM 几何头 (D, Occ, N) -&gt; 构建高频局部代价图 (ESDF) |
+      | - 输入：高层意图, 实时传感器数据                           |
+      | - 输出：具体的物理指令 (机身速度, 目标脚印, MPC 代价函数)     |
+      +-------------------------------------------------------------+
+                           |
+                           | (信息流：物理目标，如 &quot;v_x=0.5, w_z=0.1&quot; 或 &quot;Footstep_target&quot;)
+                           v
+      +-------------------------------------------------------------+
+      |   底层：反应与动力学层 (Reactive &amp; Dynamics Layer)            |
+      |   ~ 200-1000 Hz (硬实时)                                      |
+      | - 维持物理稳定：全身控制器 (WBC), 状态估计器 (EKF)          |
+      | - 将物理指令转化为关节力矩，处理接触与约束 (ZMP, 摩擦锥)      |
+      | - 输入：中层指令, 高频 IMU, 节编码器                       |
+      | - 输出：电机驱动电流/力矩                                     |
+      +-------------------------------------------------------------+
+</code></pre></div>
+
+<ul>
+<li>
+<p><strong>高层 (战略层, 2-5 Hz)</strong>：这是系统的“语义大脑”。它不关心具体的 <code>v_x</code> 或关节角度，而是回答“下一步该做什么？”和“为什么？”这类问题。MLLM 的前向传播是计算密集型任务，其运行本质上是异步的。它消耗的是“过去”的观测数据，产出的是对“未来”的预测。这个频率允许模型进行深思熟虑的推理，例如，理解一个复杂的指令、规划一条穿越拥挤房间的路径、或生成一段处理开门任务的 DSL 代码。它的输出不是一个控制信号，而是一种<strong>策略草图 (policy sketch)</strong>。</p>
+</li>
+<li>
+<p><strong>中层 (战术层, 20-50 Hz)</strong>：这是连接“语义”与“物理”的桥梁，是系统的“小脑”。它的核心任务是<strong>将高层的抽象意图，在当前物理状态的束下，转化为可执行的、几何上明确的短期目标</strong>。它消费 MLLM 预测的两种关键产品：</p>
+<ol>
+<li><strong>目标 (Goals)</strong>：将预测的下一个关键帧 <code>\hat{I}_{k+1}</code> 作为视觉伺服或 MPC 的目标状态。</li>
+<li><strong>环境模型 (Environment Model)</strong>：将预测的几何头 <code>(\hat{D}, \hat{Occ}, \hat{N})</code> 实时融合进一个局部、高分辨率的代价地图（如 ESDF）中。这个代价地图为 MPC 的轨迹采样和脚印规划提供了即时的、平滑的成本函数，远比直接在原始点云上操作更高效、更稳健。
+该层工作在软实时（soft real-time）域，偶尔的延迟是可以容忍的，但需要保持较高的平均更新率以应对动态障碍。</li>
+</ol>
+</li>
+<li>
+<p><strong>底层 (反应层, 200-1000 Hz)</strong>：这是系统的“脊髓反射”。它运行在硬实时（hard real-time）操作系统（如 PREEMPT_RT Linux 或专用 RTOS）上，其<strong>计算任务的截止时间 (deadline) 是绝对的</strong>。任何一次超时都可能导致机器人失去平衡，造成灾难性后果。它接收来自中层的简洁指令（如目标速度或脚印位置），然后通过全身控制（WBC）解算一个复杂的优化问题，计算出驱动几十个关节的精确力矩，同时满足地面接触、力矩限制和 ZMP 平衡等一系列动力学约束。</p>
+</li>
+</ul>
+<blockquote>
+<p><strong>Rule-of-Thumb #1 (控制权威的交接)</strong>: 一个鲁棒的分层系统，其接口设计应确保上层定义<strong>目标 (what)</strong>，下层负责<strong>实现 (how)</strong>。例如，中层 MPC 决定“未来1秒的期望质心轨迹”，而底层 WBC 则负责“如何调动全身关节以最高保真度追踪该轨迹”。这种清晰的“控制权威”划分，是系统解耦和稳定性的基石。</p>
+</blockquote>
+<h3 id="2">2. 自适应降级：将计算本身作为一种可控资源</h3>
+<p>在资源受限的嵌入式平台上，计算能力不是无限的，而是一种需要被主动管理的稀缺资源。优雅降级并非简单的“关掉”功能，而是建立一个<strong>从最优到可接受再到最小安全的性能连续谱</strong>，并根据实时状态智能地在谱上移动。其核心思想是：<strong>向 MLLM 的统一 API 请求一个成本更低的预测版本</strong>。</p>
+<h4 id="_3">降级的光谱：从微调到切换</h4>
+<p>我们可以将降级策略组织成一个层次化的响应机制：</p>
+<ol>
+<li>
+<p><strong>L4: 预测参数微调 (Prediction Curtailment)</strong> - <em>“想得快一点，别想那么远”</em></p>
+<ul>
+<li><strong>缩短想象视窗 (H)</strong>：将 MPC 的预测步长从 16 帧（~0.8s）降至 8 帧（~0.4s）。这能指数级减少多步预测的计算量，但会使计划更具近视性。</li>
+<li><strong>降低预测分辨率</strong>：请求 MLLM 生成 128x128 而非 256x256 的关键帧和几何头。对于导航任务，低分辨率的结构信息通常足够。</li>
+<li><strong>减少候选样本数 (N)</strong>：在 CEM/MPPI 中，将每轮采样的动作序列从 32 个减少到 8 个。这降低了找到全局最优解的概率，但能线性地减少评估成本。</li>
+</ul>
+</li>
+<li>
+<p><strong>L3: 模型结构调整 (Model Simplification)</strong> - <em>“用一个更‘便宜’的大脑”</em></p>
+<ul>
+<li><strong>动态模型切换</strong>：系统预先载入同一个 MLLM 的多个版本（例如，<code>large</code>, <code>medium</code>, <code>distilled-small</code>）。当负载过高时，运行时系统可以切换到更小的模型。这需要模型具备兼容的输入输出接口。</li>
+<li><strong>在线剪枝/稀疏化</strong>：对于支持动态稀疏化的模型结构（如 Mixture-of-Experts），可以临时停用一部分“专家”或注意力头，以换取更快的推理速度。</li>
+</ul>
+</li>
+<li>
+<p><strong>L2: 控制策略回退 (Control Policy Fallback)</strong> - <em>“放弃想象，相信感知”</em></p>
+<ul>
+<li>当 MLLM 的预测延迟过高或不确定性过大时，系统应从基于<strong>生成式预测</strong>的复杂控制，回退到基于<strong>判别式感知</strong>的简单控制。</li>
+<li><strong>回退路径示例</strong>：<ul>
+<li><strong>从 MPC 到 IBVS</strong>：放弃对未来多步的“想象-评估”循环，转而直接计算当前图像与目标关键帧之间的特征误差，并将其转化为速度指令。这省去了大量的采样和模型前向传播。</li>
+<li><strong>从视觉驱动到几何驱动</strong>：完全放弃对 MLLM 预测的依赖，转而使用一个更传统的、仅依赖于融合后的 ESDF 地图的路径规划器（如 D<em> Lite 或 RRT</em>）。这牺牲了语义理解能力，但保证了基本的几何避障。</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>
+<p><strong>L1: 反应式安全保护 (Reactive Safety Net)</strong> - <em>“停止一切，保持站立”</em></p>
+<ul>
+<li>这是最后的防线。当所有上层模块都失效或超时，底层控制器应立即接管，执行预设的最小安全动作，例如：<strong>原地急停并保持平衡 (Protective Stop)</strong>。这个模式仅依赖于最高频的本体感受和最近的障碍物传感器数据。</li>
+</ul>
+</li>
+</ol>
+<h4 id="_4">降级的触发器：系统何时应该“认怂”？</h4>
+<ul>
+<li><strong>系统级触发器 (System Triggers)</strong>：<ul>
+<li><strong>计算延迟 (Latency)</strong>：为每个层级的核心任务设置一个“看门狗计时器”(Watchdog Timer)。若高层规划耗时超过 <code>1/frequency - buffer_time</code>，立即触发降级。</li>
+<li><strong>资源负载 (Load)</strong>：持续监控 CPU/GPU 的使用率和温。通过一个带有时滞的滤波器来平滑读数，当平滑后的负载持续高于阈值（例如 85%）时，触发降级。</li>
+</ul>
+</li>
+<li><strong>模型级触发器 (Model Triggers)</strong>：<ul>
+<li><strong>预测不确定性 (Uncertainty)</strong>：这是最智能的触发器。当 MLLM 输出的像素级不确定性 <code>σ</code> 大面积偏高，或通过多次采样（如 Monte Carlo Dropout）发现预测结果分歧巨大时，这表明模型对其所处的环境（OOD）感到“困惑”。此时系统应主动降低对 MLLM 预测的依赖，回退到更可靠的控制策略。这是模型<strong>自我意识 (self-awareness)</strong> 的体现。</li>
+</ul>
+</li>
+</ul>
+<blockquote>
+<p><strong>Rule-of-Thumb #2 (实时循环的神圣性)</strong>: 底层硬实时循环的截止时间是<strong>不可侵犯 (non-negotiable)</strong> 的。整个系统架构的设计，包括所有降级策略，最终都服务于一个目标：<strong>保证底层 WBC/NMPC 总能在其微秒级的时间窗口内完成计算</strong>。一个次优但准时的计划，永远胜过一个因计算超时而导致机器人摔倒的完计划。</p>
+</blockquote>
+<h2 id="_5">本章小结</h2>
+<p>本章将我们的 MLLM 导航框架从算法的象牙塔，带入了机器人操作系统的现实战场。我们设计的运行时系统，通过频率分层和自适应降级，优雅地解决了 AI 推理的异步性与物理控制的同步性之间的核心矛盾。</p>
+<ul>
+<li><strong>关键概念</strong>：<ul>
+<li><strong>频率分层</strong>：一个由战略层 (2-5 Hz)、战术层 (20-50 Hz) 和反应层 (200-1000 Hz) 构成的多速率控制架构，实现了关注点分离和时间尺度分离。</li>
+<li><strong>优雅降级</strong>：一个从参数微调到模型切换，再到策略回退的多级响应体系，将计算资源作为一种可动态调度的预算进行管理。</li>
+<li><strong>模型驱动的降级</strong>：利用 MLLM 自身预测的不确定性作为信号，让系统在面对 OOD 情况时能主动切换到更保守、更稳健的行为模式。</li>
+</ul>
+</li>
+<li><strong>核心原则</strong>：<ul>
+<li><strong>接口解耦</strong>：各层之间通过语义清晰、数据量小的接口通信，上层定义“做什么”，下层处“怎么做”。</li>
+<li><strong>实时性优先</strong>：底层硬实时循环的确定性执行是系统稳定性的最高纲领，任何高层功能都必须为此让步。</li>
+</ul>
+</li>
+</ul>
+<h2 id="gotchas">常见陷阱与错误 (Gotchas)</h2>
+<ol>
+<li>
+<p><strong>“走一步，想一步”式的阻塞规划</strong>：</p>
+<ul>
+<li><strong>陷阱</strong>：机器人执行一个动作后，完全停止，等待高层 MLLM 计算出下一个完整的计划。这种“停止-思考-行动”循环在动态环境中既低效又危险。</li>
+<li><strong>调试与解决方法</strong>：实现一个<strong>异步规划与执行流水线</strong>。机器人应该总是在执行由中层控制器生成的<em>当前</em>计划的某个部分。高层 MLLM 在后台线程中计算<em>下一个</em>计划。当新计划准备就绪时，系统会平滑地（例如，通过轨迹拼接或命令缓冲）从旧计划过渡到新计划，从而实现连续不断的运动。</li>
+</ul>
+</li>
+<li>
+<p><strong>控制指令的抖动与不连贯</strong>：</p>
+<ul>
+<li><strong>陷阱</strong>：由于高层规划的计算时间不稳定（Jitter），导致其输出指令的到达时间规律。中层控制器接收到这些时断时续的目标后，会产生急加速或急停，使得机器人动作看起来非常犹豫和不自然。</li>
+<li><strong>调试与解决方法</strong>：在中层控制器引入一个<strong>目标指令平滑器/插值器</strong>。例如，即使高层指令以 5Hz 的不均匀速率到达，中层控制器也可以在两个目标之间进行线性或样条插值，从而以 50Hz 的稳定速率生成平滑的内部目标。此外，为关键进程设置实时调度策略（如 Linux 的 <code>SCHED_FIFO</code>）可以最小化由操作系统引起的调度抖动。</li>
+</ul>
+</li>
+<li>
+<p><strong>降级策略的“灾难性振荡”</strong>：</p>
+<ul>
+<li><strong>陷阱</strong>：降级阈值（例如，GPU 负载 &gt; 85%）和升级阈值（例如，GPU 负载 &lt; 85%）设置得相同或过于接近。这会导致系统在临界负载附近时，像一个继电器一样，在高性能和低性能模式之间高速来回切换，造成系统整体性能的剧烈波动和不稳定。</li>
+<li><strong>调试与解决方法</strong>：引入<strong>滞后效 (Hysteresis)</strong>，也称为“施密特触发器”逻辑。设置两个不同的阈值：一个较高的降级阈值（如 85%）和一个显著较低的升级阈值（如 70%）。只有当负载<strong>低于</strong> 70% 并持续一段时间（设置一个“冷却”计时器）后，系统才被允许尝试升级。这能有效抑制振荡。</li>
+</ul>
+</li>
+<li>
+<p><strong>接口的“过度具体化”导致层间耦合</strong>：</p>
+<ul>
+<li><strong>陷阱</strong>：中层控制器向底层发送了过于详细和高维度的指令，例如一个包含数千个点的完整全身姿态轨迹。这不仅会给通信总线带来巨大压力，还剥夺了底层控制器根据最新传感器反馈进行实时调整的自由度，使得系统非常脆弱。</li>
+<li><strong>调试与解决方法</strong>：遵循<strong>“最小化接口带宽”</strong>原则。层间 API 的设计应是语义丰富但数据精炼的。例如，中层只需传递未来质心轨迹的几个关键航点或其多项式系数，底层 WBC 则利用这些稀疏的目标和自己的高频反馈来即时生成完整的全身动作。这不仅节省了带宽，更重要的是实现了真正的解耦，让每一层都能专注于自己最擅长的工作。</li>
+</ul>
+</li>
+</ol>
+            </article>
+            
+            <nav class="page-nav"><a href="chapter5.html" class="nav-link prev">← 第 5 章 地图构建：预测的时空融合</a><a href="chapter7.html" class="nav-link next">第 7 章　评测指标（统一可视化/量化） →</a></nav>
+        </main>
+    </div>
+</body>
+</html>
